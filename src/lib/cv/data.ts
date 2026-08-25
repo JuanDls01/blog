@@ -33,7 +33,8 @@ export const educationMeta = [
 export const languagesMeta = [{ key: "spanish" }, { key: "english" }] as const;
 
 export const experienceMeta = [
-  { key: "geoactio", company: "GeoActio", start: "Jul 2025", end: null },
+  { key: "coderhouse", company: "Coderhouse", start: "Feb 2026", end: null },
+  { key: "geoactio", company: "GeoActio", start: "Jul 2025", end: "Feb 2026" },
   { key: "crombie", company: "Crombie", start: "Nov 2022", end: "Jul 2025" },
 ] as const;
 

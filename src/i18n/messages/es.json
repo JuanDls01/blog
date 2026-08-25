@@ -139,23 +139,28 @@
     },
     "profileSummary": "Convierto problemas complejos en software simple y escalable. La ingeniería industrial me dejó un método: descomponer, entender las restricciones y resolver con lo mínimo necesario. Trabajar en productos y dominios distintos me enseñó que la mejor herramienta suele ser la que pide el contexto, no la que uno ya maneja.",
     "experience": {
+      "coderhouse": {
+        "role": "Sr. FullStack Developer",
+        "bullets": [
+          "Desarrollé el sistema de mensajería del campus con GetStream, soportando más de 500 usuarios concurrentes con baja latencia, junto con las herramientas de backoffice para administrar chats grupales y comisiones.",
+          "Implementé Loops como motor de correos transaccionales, automatizando notificaciones para una base de 10.000 usuarios activos.",
+          "Lideré la evolución de la plataforma hacia un modelo B2B, con white-labeling, analíticas de desempeño y el Course Creator, un agente de IA para la generación automatizada de cursos."
+        ]
+      },
       "geoactio": {
         "role": "FullStack Engineer",
         "bullets": [
           "Construyo ActioTicket, la plataforma SaaS que moderniza la venta de boletos de transporte público en España, hoy con más de 10.000 usuarios registrados en producción.",
-          "Diseñé la arquitectura de theming multi-marca que permite lanzar operadores nuevos con su propia identidad sin duplicar código, construida con Next.js, TypeScript y Material UI.",
           "Implementé de punta a punta el flujo de compra origen-destino — rutas, fechas, tarifas y checkout.",
-          "Refactoricé componentes clave con el patrón Composite para que las marcas reutilicen la misma base, manteniendo la cobertura de tests por encima del 80% con Vitest y React Testing Library.",
-          "Aplico Spec-Driven Development (OpenSpec): cada cambio se especifica antes de implementarse, reduciendo ambigüedad y retrabajo."
+          "Refactoricé componentes clave con el patrón Composite para que las marcas reutilicen la misma base, manteniendo la cobertura de tests por encima del 80% con Vitest y React Testing Library."
         ]
       },
       "crombie": {
         "role": "Software Engineer",
         "bullets": [
           "Primer referente técnico del Centro de Excelencia de IA: diseñé agentes con herramientas propias y workflows controlados sobre Vercel AI SDK, AWS Bedrock y Langchain.",
-          "Desarrollé un agente interno que resuelve las consultas repetitivas del equipo de CX y redujo su carga operativa en torno a un 20%.",
-          "Como Sr. FullStack Engineer en el e-commerce global de Puma (EE.UU., Canadá, Reino Unido, Japón e India), mejoré el LCP de 4.5s a 3.8s eliminando requests duplicados al servidor y reduje el bundle un 20% con dynamic imports.",
-          "Implementé la estrategia de SEO técnico y el tracking de e-commerce con GA4 de Puma, y aporté componentes al design system compartido entre mercados, documentados en Storybook.",
+          "Desarrollé un agente interno que resuelve las consultas repetitivas del equipo de CX.",
+          "Como FullStack Engineer en el e-commerce global de Puma (EE.UU., Canadá, Reino Unido, Japón e India), mejoré el LCP de 4.5s a 3.8s eliminando requests duplicados al servidor y reduje el bundle un 20% con dynamic imports.",
           "Lideré un equipo de 4 personas construyendo el sitio de Crombie con Next.js App Router, monté los pipelines de deploy a AWS con SST y mentoreé a nuevos desarrolladores."
         ]
       }

@@ -6,7 +6,6 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// /cv used to be an interstitial download page; keep the URL alive for old links
 export default function CvPage({
   params: { locale },
 }: {
