@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { canonicalUrl, languageAlternates } from "@/lib/site";
 import { PageTitle } from "@/components/ui/page-title";
 import { BlogPosts } from "./components/list";
 import type { PostLocale } from "@/lib/posts";
@@ -14,6 +15,10 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("intro"),
+    alternates: {
+      canonical: canonicalUrl("/blog", locale),
+      languages: languageAlternates("/blog"),
+    },
   };
 }
 

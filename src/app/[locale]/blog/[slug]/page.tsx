@@ -8,6 +8,7 @@ import {
   getAllSlugs,
   getBlogPosts,
   getPost,
+  getPostLocales,
   type Post,
   type PostLocale,
 } from "@/lib/posts";
@@ -53,9 +54,9 @@ export function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: blogUrl(slug, locale),
+      canonical: blogUrl(slug, post.locale),
       languages: Object.fromEntries(
-        routing.locales.map((l) => [l, blogUrl(slug, l)]),
+        getPostLocales(slug).map((l) => [l, blogUrl(slug, l)]),
       ),
     },
     openGraph: {

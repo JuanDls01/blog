@@ -130,6 +130,13 @@ export function getBlogPosts(locale: PostLocale): Post[] {
     );
 }
 
+/** Locales that have a real (non-fallback) translation for this slug. */
+export function getPostLocales(slug: string): PostLocale[] {
+  return getAllPosts()
+    .filter((post) => post.slug === slug)
+    .map((post) => post.locale);
+}
+
 export function getPost(slug: string, locale: PostLocale): Post | undefined {
   return getBlogPosts(locale).find((post) => post.slug === slug);
 }
