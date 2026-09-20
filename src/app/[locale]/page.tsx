@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Download, Github, Linkedin, Mail, X } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
+import { canonicalUrl, languageAlternates } from "@/lib/site";
 import { getTrainingData } from "@/lib/intervals";
 import { Kicker } from "@/components/ui/kicker";
 import { MetaText } from "@/components/ui/meta-text";
@@ -14,6 +16,19 @@ import dinoNight from "../../../public/pixels/dino-night.png";
 import forest from "../../../public/pixels/forest.jpg";
 
 export const revalidate = 3600;
+
+export function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}): Metadata {
+  return {
+    alternates: {
+      canonical: canonicalUrl("/", locale),
+      languages: languageAlternates("/"),
+    },
+  };
+}
 
 const socials = [
   {
