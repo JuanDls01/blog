@@ -79,8 +79,8 @@
       "crombiePuma": {
         "role": "Sr. FullStack Engineer",
         "highlights": [
-          "E-commerce de Puma en Estados Unidos, Canadá, Reino Unido, Japón e India con Next.js (SSR + CSR) y Sanity como CMS headless.",
-          "Mejoré el LCP de 4.5s a 3.8s rastreando requests duplicados al servidor con Google Cloud Trace, y reduje el bundle un 20% con dynamic imports.",
+          "E-commerce de Puma en Estados Unidos, Canadá, Reino Unido, Japón e India con Next.js (SSR + CSR) sobre GCP y Sanity como CMS headless.",
+          "Mejoré el LCP de 4.5s a 3.8s rastreando requests duplicados al servidor con Google Cloud Trace y Cloud Logging, y reduje el bundle un 20% con dynamic imports.",
           "Implementé SEO técnico (estrategia de renderizado, metadata dinámica, datos estructurados, sitemaps) y tracking de e-commerce con GA4.",
           "Construí y mantuve una librería de componentes compartida en Storybook entre mercados; tests unitarios y E2E con React Testing Library y Cypress."
         ]
@@ -154,16 +154,16 @@
         "bullets": [
           "Primer referente técnico del Centro de Excelencia de IA: diseñé agentes con herramientas propias y workflows controlados sobre Vercel AI SDK, AWS Bedrock y Langchain.",
           "Desarrollé un agente interno que resuelve las consultas repetitivas del equipo de CX y redujo su carga operativa en torno a un 20%.",
-          "Como Sr. FullStack Engineer en el e-commerce global de Puma (EE.UU., Canadá, Reino Unido, Japón e India), mejoré el LCP de 4.5s a 3.8s eliminando requests duplicados al servidor y reduje el bundle un 20% con dynamic imports.",
+          "Como Sr. FullStack Engineer en el e-commerce global de Puma (EE.UU., Canadá, Reino Unido, Japón e India) corriendo en GCP, mejoré el LCP de 4.5s a 3.8s rastreando requests duplicados al servidor con Cloud Trace y Cloud Logging, y reduje el bundle un 20% con dynamic imports.",
           "Implementé la estrategia de SEO técnico y el tracking de e-commerce con GA4 de Puma, y aporté componentes al design system compartido entre mercados, documentados en Storybook.",
           "Lideré un equipo de 4 personas construyendo el sitio de Crombie con Next.js App Router, monté los pipelines de deploy a AWS con SST y mentoreé a nuevos desarrolladores."
         ]
       }
     },
     "projects": {
-      "estacionar": {
-        "title": "EstacionAR",
-        "description": "Plataforma de reserva de estacionamientos: los conductores descubren y reservan lugares, los operadores gestionan sus playas."
+      "eventops": {
+        "title": "EventOps",
+        "description": "SaaS multitenant de gestión de eventos para productoras de sonido e iluminación, con aislamiento entre clientes vía row-level security en Postgres."
       },
       "actioticket": {
         "title": "ActioTicket",

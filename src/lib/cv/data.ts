@@ -18,6 +18,7 @@ export const skills = [
   "NestJS",
   "Python",
   "AWS",
+  "GCP",
   "Docker",
   "PostgreSQL",
   "AI / LLM tooling",
@@ -38,10 +39,10 @@ export const experienceMeta = [
 ] as const;
 
 export const projectsMeta = [
-  { key: "estacionar", tags: ["Expo", "Next.js", "Hono", "tRPC", "PostGIS"] },
+  { key: "eventops", tags: ["Next.js", "Drizzle", "Postgres", "AWS"] },
   { key: "actioticket", tags: ["Next.js", "TypeScript", "MUI"] },
   { key: "aiCoe", tags: ["Vercel AI SDK", "Bedrock", "Langchain"] },
-  { key: "puma", tags: ["Next.js", "Sanity", "GA4"] },
+  { key: "puma", tags: ["Next.js", "Sanity", "GCP", "GA4"] },
 ] as const;
 
 export async function getCvContent(locale: string) {

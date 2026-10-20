@@ -79,8 +79,8 @@
       "crombiePuma": {
         "role": "Sr. FullStack Engineer",
         "highlights": [
-          "Puma e-commerce across the U.S., Canada, UK, Japan and India with Next.js (SSR + CSR) and Sanity as headless CMS.",
-          "Improved LCP from 4.5s to 3.8s by tracing duplicate server requests with Google Cloud Trace, and cut bundle size by 20% with dynamic imports.",
+          "Puma e-commerce across the U.S., Canada, UK, Japan and India with Next.js (SSR + CSR) on GCP and Sanity as headless CMS.",
+          "Improved LCP from 4.5s to 3.8s by tracing duplicate server requests with Google Cloud Trace and Cloud Logging, and cut bundle size by 20% with dynamic imports.",
           "Implemented technical SEO (rendering strategy, dynamic metadata, structured data, sitemaps) and GA4 e-commerce tracking.",
           "Built and maintained a shared Storybook component library across markets; unit and E2E testing with React Testing Library and Cypress."
         ]
@@ -154,16 +154,16 @@
         "bullets": [
           "First technical lead of the AI Center of Excellence: designed agents with custom tools and controlled workflows on Vercel AI SDK, AWS Bedrock and Langchain.",
           "Built an internal agent that resolves the CX team's repetitive queries, cutting their operational load by around 20%.",
-          "As Sr. FullStack Engineer on Puma's global e-commerce (US, Canada, UK, Japan and India), improved LCP from 4.5s to 3.8s by eliminating duplicate server requests and cut the bundle by 20% with dynamic imports.",
+          "As Sr. FullStack Engineer on Puma's global e-commerce (US, Canada, UK, Japan and India) running on GCP, improved LCP from 4.5s to 3.8s by tracing duplicate server requests with Cloud Trace and Cloud Logging, and cut the bundle by 20% with dynamic imports.",
           "Implemented Puma's technical SEO strategy and GA4 e-commerce tracking, and contributed components to the cross-market design system, documented in Storybook.",
           "Led a 4-person team building Crombie's own site with Next.js App Router, set up AWS deploy pipelines with SST, and mentored new developers."
         ]
       }
     },
     "projects": {
-      "estacionar": {
-        "title": "EstacionAR",
-        "description": "Parking reservation platform: drivers discover and book spots, operators manage their garages."
+      "eventops": {
+        "title": "EventOps",
+        "description": "Multi-tenant event management SaaS for sound and lighting production companies, with tenant isolation via Postgres row-level security."
       },
       "actioticket": {
         "title": "ActioTicket",
