@@ -175,11 +175,12 @@ export default async function Page({
         <section className="reveal reveal-4 mt-14">
           <Kicker className="mb-4">{t("sections.gallery")}</Kicker>
           <ContactSheet
-            photos={gallery.slice(0, 8).map((photo) => ({
+            photos={gallery.slice(0, 12).map((photo) => ({
               src: photo.src,
               alt: photo.alt[locale as PostLocale],
               caption: photo.caption[locale as PostLocale],
               date: shortDate(photo.date, locale),
+              position: photo.position,
             }))}
           />
         </section>

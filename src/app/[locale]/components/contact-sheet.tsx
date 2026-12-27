@@ -6,6 +6,8 @@ export type ContactSheetPhoto = {
   caption: string;
   /** Already formatted, e.g. "dic '26" */
   date: string;
+  /** object-position for the 4:5 crop */
+  position?: string;
 };
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -29,7 +31,7 @@ export function ContactSheet({ photos }: { photos: ContactSheetPhoto[] }) {
                 height={400}
                 sizes="(min-width: 640px) 160px, 50vw"
                 className="aspect-[4/5] w-full object-cover brightness-[0.8] grayscale transition-[filter,scale] duration-500 group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
-                style={{ transitionTimingFunction: EASE }}
+                style={{ transitionTimingFunction: EASE, objectPosition: photo.position }}
               />
             </div>
             <figcaption className="mt-2 flex items-baseline justify-between gap-2 font-mono text-[11.5px]">

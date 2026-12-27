@@ -5,13 +5,15 @@ export type GalleryPhoto = {
   caption: Localized;
   /** When it was taken, YYYY-MM-DD */
   date: string;
+  /** CSS object-position for the 4:5 crop, when the subject is off-centre */
+  position?: string;
 };
 
 type Localized = { es: string; en: string };
 
 /**
- * Photos for the home contact sheet (up to 8). The section stays hidden
- * while this list is empty.
+ * Photos for the home contact sheet (up to 12), newest first. The section
+ * stays hidden while this list is empty.
  */
 export const gallery: GalleryPhoto[] = [
   {
@@ -20,17 +22,8 @@ export const gallery: GalleryPhoto[] = [
       es: "El Manhattan Bridge entre los edificios de ladrillo de Washington Street, en DUMBO",
       en: "The Manhattan Bridge framed by the brick buildings of Washington Street in DUMBO",
     },
-    caption: { es: "DUMBO", en: "DUMBO" },
+    caption: { es: "Nueva York", en: "New York" },
     date: "2026-12-12",
-  },
-  {
-    src: "/gallery/nyc-summit.jpg",
-    alt: {
-      es: "Dos personas sonriendo en el mirador SUMMIT One Vanderbilt con el Empire State detrás",
-      en: "Two people smiling at the SUMMIT One Vanderbilt observatory with the Empire State Building behind",
-    },
-    caption: { es: "SUMMIT", en: "SUMMIT" },
-    date: "2026-12-07",
   },
   {
     src: "/gallery/nyc-times-square.jpg",
@@ -51,15 +44,6 @@ export const gallery: GalleryPhoto[] = [
     date: "2026-12-07",
   },
   {
-    src: "/gallery/puma-hq.jpg",
-    alt: {
-      es: "Frente al logo de PUMA en sus oficinas centrales de Herzogenaurach, Alemania",
-      en: "In front of the PUMA logo at its headquarters in Herzogenaurach, Germany",
-    },
-    caption: { es: "PUMA HQ", en: "PUMA HQ" },
-    date: "2024-11-21",
-  },
-  {
     src: "/gallery/nyc-vessel.jpg",
     alt: {
       es: "El Vessel de Hudson Yards de noche, rodeado de luces navideñas",
@@ -69,21 +53,77 @@ export const gallery: GalleryPhoto[] = [
     date: "2026-12-06",
   },
   {
-    src: "/gallery/nyc-hamburger-america.jpg",
+    src: "/gallery/hoka.jpg",
     alt: {
-      es: "Una smash burger doble con queso de Hamburger America",
-      en: "A double cheese smash burger from Hamburger America",
+      es: "Selfie corriendo con remera de Hoka, junto a una compañera, en una avenida arbolada",
+      en: "Running selfie in a Hoka shirt next to a fellow runner on a tree-lined avenue",
     },
-    caption: { es: "Smash burger", en: "Smash burger" },
-    date: "2026-12-10",
+    caption: { es: "Carrera Hoka", en: "Hoka run" },
+    date: "2026-11-01",
+    position: "60% center",
   },
   {
-    src: "/gallery/nyc-nets.jpg",
+    src: "/gallery/nerdearla.jpg",
     alt: {
-      es: "El Barclays Center desde la tribuna, con los Brooklyn Nets calentando en la cancha",
-      en: "Barclays Center from the stands, with the Brooklyn Nets warming up on court",
+      es: "Una laptop abierta con la landing de ShippersLab en el stand de Nerdearla",
+      en: "A laptop showing the ShippersLab landing page at the Nerdearla booth",
     },
-    caption: { es: "Brooklyn Nets", en: "Brooklyn Nets" },
-    date: "2026-12-10",
+    caption: { es: "Nerdearla", en: "Nerdearla" },
+    date: "2026-09-25",
+  },
+  {
+    src: "/gallery/media-maraton.jpg",
+    alt: {
+      es: "Selfie después de la media maratón, con la medalla y abrazado a una compañera",
+      en: "Selfie after the half marathon, holding the medal with a friend",
+    },
+    caption: { es: "Media maratón", en: "Half marathon" },
+    date: "2026-08-23",
+    position: "35% center",
+  },
+  {
+    src: "/gallery/recibida.jpg",
+    alt: {
+      es: "Juani de traje sosteniendo un cartel que dice Ingeniero Industrial De los Santos",
+      en: "Juani in a suit holding a sign that reads Industrial Engineer De los Santos",
+    },
+    caption: { es: "Me recibí", en: "Graduation" },
+    date: "2026-06-12",
+  },
+  {
+    src: "/gallery/brasil-playa.jpg",
+    alt: {
+      es: "Juani con los brazos abiertos en un sendero entre palmeras, con el mar detrás",
+      en: "Juani with open arms on a path between palm trees, the sea behind",
+    },
+    caption: { es: "Brasil", en: "Brazil" },
+    date: "2026-04-20",
+  },
+  {
+    src: "/gallery/brasil-palmeras.jpg",
+    alt: {
+      es: "Un camino de ladrillo entre palmeras altas al atardecer",
+      en: "A brick path between tall palm trees at sunset",
+    },
+    caption: { es: "Brasil", en: "Brazil" },
+    date: "2026-04-25",
+  },
+  {
+    src: "/gallery/brasil-atardecer.jpg",
+    alt: {
+      es: "Una pasarela de madera iluminada hacia un atardecer naranja",
+      en: "A lit wooden boardwalk leading into an orange sunset",
+    },
+    caption: { es: "Brasil", en: "Brazil" },
+    date: "2026-04-25",
+  },
+  {
+    src: "/gallery/puma-hq.jpg",
+    alt: {
+      es: "Frente al logo de PUMA en sus oficinas centrales de Herzogenaurach, Alemania",
+      en: "In front of the PUMA logo at its headquarters in Herzogenaurach, Germany",
+    },
+    caption: { es: "PUMA HQ", en: "PUMA HQ" },
+    date: "2024-11-21",
   },
 ];
