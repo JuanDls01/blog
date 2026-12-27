@@ -30,13 +30,13 @@ An industrial-engineering-trained software engineer who builds complex, scalable
 
 - Must stay bilingual (en/es) via `next-intl` — no English-only surfaces.
 - MDX support with syntax highlighting (Shiki), math (KaTeX), and remark-gfm.
-- Light/dark theming via `next-themes`.
+- Dark only: the clouds banner is built for a dark ground, so there is no light theme or toggle.
 - Tailwind v4, Roboto and Roboto Mono (the CV PDF and OG image still use Geist).
 
 ## Brand Commitments
 
 - Name: Juani De los Santos.
-- ASCII motif: the home banner renders Juani's clouds cover as animated, coloured ASCII, and the corner bot's eyes are ASCII glyphs. Future decorative work should stay in that ASCII language.
+- ASCII motif: the home banner renders Juani's clouds cover as animated, coloured ASCII, and a corner ghost in the banner's colours talks about Juani when clicked. Future decorative work should stay in that palette and ASCII language.
 - Contact channels: email (juanignaciodelossantos01@gmail.com), GitHub, LinkedIn, X/Twitter.
 
 ## Evidence on Hand

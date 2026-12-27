@@ -1,13 +1,12 @@
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "./footer";
+import { TopBar } from "@/components/navigation/top-bar";
 
 export function SiteShell({
-  nav,
   skipToContentLabel,
   children,
 }: {
-  nav: React.ReactNode;
   skipToContentLabel: string;
   children: React.ReactNode;
 }) {
@@ -19,15 +18,12 @@ export function SiteShell({
       >
         {skipToContentLabel}
       </a>
-      <header className="scroll-edge sticky top-0 z-50 bg-nav backdrop-blur-lg backdrop-saturate-150">
-        <div className="max-w-170 mx-auto px-6">{nav}</div>
-      </header>
-
       <main
         id="main-content"
         tabIndex={-1}
-        className="max-w-170 w-full mx-auto px-6 pt-14 pb-10 flex-1 flex flex-col outline-none"
+        className="max-w-170 w-full mx-auto px-6 pt-10 pb-10 flex-1 flex flex-col outline-none"
       >
+        <TopBar />
         <div className="flex-1">{children}</div>
         <Footer />
         <Analytics />

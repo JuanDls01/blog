@@ -57,14 +57,11 @@ export function AsciiBanner({ src }: { src: string }) {
     let visible = true;
     let dpr = 1;
     let bg = "#111110";
-    let dark = true;
     const pointer = { x: -1e4, y: -1e4 };
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const readTheme = () => {
-      const root = document.documentElement;
-      dark = root.classList.contains("dark");
-      bg = getComputedStyle(root).getPropertyValue("--bg").trim() || bg;
+    const readBackground = () => {
+      bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || bg;
     };
 
     const resize = () => {
@@ -84,8 +81,8 @@ export function AsciiBanner({ src }: { src: string }) {
       const mx = ((pointer.x - rect.left) * dpr) / cw;
       const my = ((pointer.y - rect.top) * dpr) / ch;
       const drift = t * 1.6;
-      // Pastels wash out on a dark ground, so push saturation there
-      const satBoost = dark ? 2.6 : 2;
+      // The cover's pastels wash out on the dark ground, so push saturation
+      const satBoost = 2.6;
       const { px, lum, lo, hi } = sample;
 
       ctx.fillStyle = bg;
@@ -103,8 +100,6 @@ export function AsciiBanner({ src }: { src: string }) {
           const i = sy * SAMPLE_W + Math.floor(sx);
 
           let l = (lum[i] - lo) / Math.max(0.001, hi - lo);
-          // On paper, ink is the dense part: the darker areas get the heavy glyphs
-          if (!dark) l = 1 - l;
           l += 0.12 * Math.sin(k * 0.21 + t * 1.3) * Math.cos(r * 0.4 - t * 0.9);
           const dist = Math.hypot(k - mx, (r - my) * 1.6);
           if (dist < 9) l += ((9 - dist) / 9) * 0.35;
@@ -118,8 +113,8 @@ export function AsciiBanner({ src }: { src: string }) {
           const B = px[i * 4 + 2];
           const mean = (R + G + B) / 3;
           const sat = (v: number) =>
-            Math.max(0, Math.min(255, Math.round(mean + (v - mean) * satBoost - (dark ? 0 : 25))));
-          ctx.fillStyle = `rgba(${sat(R)},${sat(G)},${sat(B)},${(dark ? 0.5 + l * 0.5 : 0.35 + l * 0.45).toFixed(2)})`;
+            Math.max(0, Math.min(255, Math.round(mean + (v - mean) * satBoost)));
+          ctx.fillStyle = `rgba(${sat(R)},${sat(G)},${sat(B)},${(0.5 + l * 0.5).toFixed(2)})`;
           ctx.fillText(char, k * cw, r * ch);
         }
       }
@@ -148,7 +143,7 @@ export function AsciiBanner({ src }: { src: string }) {
       start();
     };
 
-    readTheme();
+    readBackground();
     resize();
     loadSample(src)
       .then((s) => {
@@ -156,12 +151,6 @@ export function AsciiBanner({ src }: { src: string }) {
         start();
       })
       .catch(() => {});
-
-    const themeObserver = new MutationObserver(() => {
-      readTheme();
-      start();
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     const viewObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -176,7 +165,6 @@ export function AsciiBanner({ src }: { src: string }) {
 
     return () => {
       cancelAnimationFrame(raf);
-      themeObserver.disconnect();
       viewObserver.disconnect();
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("resize", onResize);

@@ -13,6 +13,7 @@ import { AsciiBanner } from "./components/ascii-banner";
 import { Experience, type Job } from "./components/experience";
 import { Writing, type WritingFolder } from "./components/writing";
 import { Polaroids } from "./components/polaroids";
+import { LocaleSwitch } from "@/components/navigation/locale-switch";
 import avatar from "../../../public/home/avatar.webp";
 
 // Job durations and the "new" badge depend on today's date
@@ -132,7 +133,7 @@ export default async function Page({
 
   return (
     <>
-      <div className="-mt-14">
+      <div className="-mt-10">
         <AsciiBanner src="/home/clouds.webp" />
       </div>
 
@@ -158,7 +159,10 @@ export default async function Page({
         </div>
 
         <div className="reveal reveal-1 mt-3">
-          <PageTitle className="leading-tight">Juani De los Santos</PageTitle>
+          <div className="flex items-center justify-between gap-4">
+            <PageTitle className="leading-tight">Juani De los Santos</PageTitle>
+            <LocaleSwitch />
+          </div>
           <div className="mt-1">
             <Experience
               headline={t.rich("headline", { b: (chunks) => <b>{chunks}</b> })}

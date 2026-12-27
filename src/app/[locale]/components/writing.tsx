@@ -21,7 +21,7 @@ export type WritingFolder = {
 
 function FolderGroup({ folder, defaultOpen }: { folder: WritingFolder; defaultOpen: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
-  // The peek card must overflow the rows, but the collapse needs clipping:
+  // The margin preview must overflow the rows, but the collapse needs clipping:
   // only let it spill once the expand transition has finished. Once a
   // collapse finishes, the links go invisible so Tab skips them.
   const [settled, setSettled] = useState(defaultOpen);
@@ -68,18 +68,20 @@ function FolderGroup({ folder, defaultOpen }: { folder: WritingFolder; defaultOp
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group relative flex items-center gap-2.5 rounded-lg py-1.5 transition-colors duration-150 hover:bg-surface"
+                  aria-label={post.title}
+                  className="group relative flex items-center gap-2.5 rounded-lg py-1.5 pr-2 transition-colors duration-150 hover:bg-surface focus-visible:bg-surface"
                 >
                   <span aria-hidden className="h-px w-3 shrink-0 bg-line" />
-                  <span className="min-w-0 flex-1 truncate text-[14.5px]">{post.title}</span>
+                  <span className="min-w-0 flex-1 truncate font-mono text-[13.5px] text-fg/90 transition-colors duration-150 group-hover:text-fg">
+                    {fileName(post.slug)}
+                  </span>
                   {post.badge && (
                     <span className="rounded-[5px] bg-peach/15 px-1.5 py-px text-[10.5px] font-medium uppercase tracking-wide text-peach">
                       {post.badge}
                     </span>
                   )}
                   <span className="shrink-0 font-mono text-[11.5px] text-muted tabular-nums">{post.date}</span>
-                  <PeekThumb />
-                  <PeekCard title={post.title} summary={post.summary} />
+                  <Preview title={post.title} summary={post.summary} />
                 </Link>
               </li>
             ))}
@@ -90,33 +92,23 @@ function FolderGroup({ folder, defaultOpen }: { folder: WritingFolder; defaultOp
   );
 }
 
-function PeekThumb() {
-  return (
-    <span
-      aria-hidden
-      className="flex size-[34px] shrink-0 flex-col gap-[3px] rounded-lg border border-line bg-surface px-2 py-[7px] transition-opacity duration-150 group-hover:opacity-0"
-    >
-      <span className="h-0.5 w-2.5 rounded-full bg-faint" />
-      <span className="h-0.5 rounded-full bg-line" />
-      <span className="h-0.5 rounded-full bg-line" />
-      <span className="h-0.5 w-3 rounded-full bg-line" />
-    </span>
-  );
+/** system-design-interviews → system_design_interviews.mdx */
+function fileName(slug: string) {
+  return `${slug.replace(/-/g, "_")}.mdx`;
 }
 
-/** Grows out of the thumbnail on hover, like a note being pulled out. */
-function PeekCard({ title, summary }: { title: string; summary: string }) {
+/**
+ * Plain-text preview in the empty margin beside the column, shown while the
+ * row is hovered or focused. Only on screens wide enough to have that margin.
+ */
+function Preview({ title, summary }: { title: string; summary: string }) {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute right-0 top-1/2 z-10 hidden w-56 origin-right -translate-y-1/2 scale-[0.16] rounded-2xl border border-line bg-bg p-1.5 opacity-0 shadow-[0_18px_50px_rgba(0,0,0,0.25)] transition-[scale,opacity] duration-[380ms] ease-out-strong group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-opacity sm:block dark:shadow-[0_18px_50px_rgba(0,0,0,0.5)]"
+      className="pointer-events-none absolute left-[calc(100%+2.5rem)] top-1.5 hidden w-60 -translate-x-1 opacity-0 transition-[opacity,translate] duration-300 ease-out-strong group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-opacity xl:block"
     >
-      <span className="block rounded-[11px] border border-line bg-surface px-3.5 pb-3.5 pt-3">
-        <span className="block font-serif text-[17px] leading-tight text-fg">{title}</span>
-        <span className="mt-2 block h-[74px] overflow-hidden text-[12px] leading-relaxed text-muted [mask-image:linear-gradient(#000_55%,transparent)]">
-          {summary}
-        </span>
-      </span>
+      <span className="block text-[14px] font-medium leading-snug text-fg">{title}</span>
+      <span className="mt-1.5 line-clamp-4 block text-[13px] leading-relaxed text-muted">{summary}</span>
     </span>
   );
 }

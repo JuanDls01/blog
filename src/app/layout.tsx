@@ -1,6 +1,5 @@
 import "./global.css";
 import { Roboto, Roboto_Mono } from "next/font/google";
-import { ThemeProvider } from "next-themes";
 import { getLocale } from "next-intl/server";
 
 const roboto = Roboto({
@@ -26,13 +25,10 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${roboto.variable} ${robotoMono.variable}`}
-      suppressHydrationWarning
+      className={`dark ${roboto.variable} ${robotoMono.variable}`}
     >
       <body className="antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );
