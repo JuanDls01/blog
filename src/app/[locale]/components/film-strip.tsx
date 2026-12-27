@@ -40,7 +40,8 @@ function Frame({ photo, copy }: { photo: FilmStripPhoto; copy: boolean }) {
 }
 
 /**
- * Full-bleed strip of photos drifting left in a loop. Photos rest in
+ * Strip of photos drifting left in a loop, a little wider than the column
+ * and fading out at both edges. Photos rest in
  * grayscale so the page stays achromatic; the hovered or focused one turns
  * to colour and the strip pauses. The second copy only exists to close the
  * loop, so it is hidden from assistive tech and the tab order, and with
@@ -48,7 +49,7 @@ function Frame({ photo, copy }: { photo: FilmStripPhoto; copy: boolean }) {
  */
 export function FilmStrip({ photos }: { photos: FilmStripPhoto[] }) {
   return (
-    <div className="film-strip relative left-1/2 w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+    <div className="film-strip relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_56px,#000_calc(100%-56px),transparent)] sm:-mx-10">
       <ul
         className="film-track flex w-max"
         style={{ "--film-duration": `${photos.length * SECONDS_PER_PHOTO}s` } as React.CSSProperties}
