@@ -36,7 +36,7 @@
       },
       "geoactio": {
         "role": "FullStack Engineer",
-        "meta": "Buenos Aires",
+        "meta": "Freelance · Buenos Aires",
         "summary": "FullStack"
       },
       "crombie": {
@@ -68,7 +68,10 @@
       ]
     },
     "seeFullExperience": "Ver experiencia completa",
-    "headlineConnector": "en"
+    "headlineConnector": "en",
+    "employment": {
+      "freelance": "Freelance"
+    }
   },
   "work": {
     "title": "Experiencia",

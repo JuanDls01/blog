@@ -66,6 +66,7 @@ export default async function Page({
     ...job,
     role: t(`jobs.${job.key}.role`),
     summary: t(`jobs.${job.key}.summary`),
+    employment: job.employment ? t(`employment.${job.employment}`) : null,
     period: experiencePeriod(job, locale, t("present")),
   }));
 

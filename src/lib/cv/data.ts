@@ -62,6 +62,7 @@ export async function getCvContent(locale: string) {
       ...job,
       period: experiencePeriod(job, locale, t("present")),
       role: tHome(`jobs.${job.key}.role`),
+      employment: job.employment ? tHome(`employment.${job.employment}`) : null,
       bullets: job.key === "geoactio" || job.key === "crombie"
         ? t.raw(`experience.${job.key}.bullets`) as string[]
         : [],

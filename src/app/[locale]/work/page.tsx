@@ -55,7 +55,10 @@ const WorkPage = async ({
         {orderedExperience().map((job) => (
           <div key={job.company}>
             <div className="flex items-baseline justify-between gap-4 pb-4 mb-4 border-b border-line">
-              <Kicker>{job.company}</Kicker>
+              <Kicker>
+                {job.company}
+                {job.employment && ` · ${tHome(`employment.${job.employment}`)}`}
+              </Kicker>
               <MetaText nowrap>{experiencePeriod(job, locale, tHome("present"))}</MetaText>
             </div>
             <ul className="flex flex-col gap-6">

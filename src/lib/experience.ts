@@ -5,6 +5,7 @@ export const experience = [
     url: "https://www.shipperslab.tech",
     start: "2026-09",
     end: null,
+    employment: null,
     logo: { src: "/home/logos/shipperslab.svg", bg: "#fe5634", inset: "22%" },
   },
   {
@@ -13,6 +14,7 @@ export const experience = [
     url: "https://www.coderhouse.com",
     start: "2026-02",
     end: "2026-07",
+    employment: null,
     logo: { src: "/home/logos/coderhouse.png", bg: "#ffffff", inset: "14%" },
   },
   {
@@ -21,6 +23,7 @@ export const experience = [
     url: "https://geoactio.com",
     start: "2025-07",
     end: null,
+    employment: "freelance",
     logo: { src: "/home/logos/geoactio.png", bg: "#ffffff", inset: "14%" },
   },
   {
@@ -29,6 +32,7 @@ export const experience = [
     url: "https://crombie.dev",
     start: "2022-11",
     end: "2025-07",
+    employment: null,
     logo: { src: "/home/logos/crombie.png", bg: "#ffffff", inset: "16%" },
   },
 ] as const;

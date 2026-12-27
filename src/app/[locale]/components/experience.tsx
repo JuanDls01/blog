@@ -12,6 +12,8 @@ export type Job = {
   role: string;
   summary: string;
   end: string | null;
+  /** Shown next to the company when it's not a regular full-time role, like X does */
+  employment: string | null;
   period: string;
   logo: { src: string; bg: string; inset: string };
 };
@@ -140,6 +142,7 @@ export function Experience({
                     >
                       {job.company}
                     </a>
+                    {job.employment && <span> · {job.employment}</span>}
                     <span className="text-faint tabular-nums"> · {job.period}</span>
                   </p>
                 </div>
