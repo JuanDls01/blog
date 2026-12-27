@@ -1,15 +1,13 @@
 ---
 title: "System Design Interviews 🏗️"
 publishedAt: "2026-07-30"
-updatedAt: "2026-07-31"
+updatedAt: "2026-12-27"
 summary: "Machete vivo de arquitectura para entrevistas de system design: load balancers, colas, CAP theorem, patrones de resiliencia y todo lo que vaya sumando."
 published: true
 tags: ["system-design", "arquitectura", "entrevistas"]
 ---
 
 ## Introducción
-
-{/* TODO: por qué existe este post, para quién es, que se va actualizando con el tiempo. */}
 
 El objetivo de empezar a escribir este post creo que fueron dos cosas, por un lado lo obvio, tener un machete para repasar antes de una entrevista de este estilo, pero por otro lado para intentar frenar la pelota y poner escrito todo lo que voy aprendiendo. De esta manera seguramente en un futuro probablemente vuelva y diga que increible lo que uno va aprendiendo con el tiempo.
 
@@ -32,6 +30,7 @@ El lente con el que se lee todo lo demás: ante cualquier pregunta de diseño, e
 | Concepto                             | Resumen                                                                                             | Cuándo importa                                                    |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | Escalabilidad vertical vs horizontal | Vertical: sumarle recursos a una sola máquina. Horizontal: sumar más máquinas al pool.              | Al diseñar para escalar sin depender de un solo servidor.         |
+| Latencia vs Throughput               | Latencia: cuánto tarda una request. Throughput: cuántas requests se procesan por segundo.            | Al fijar objetivos de performance y elegir dónde optimizar.       |
 | SPOF y Redundancy                    | SPOF: la parte que si falla, tira todo abajo. Redundancy: duplicar lo crítico para que eso no pase. | Para justificar por qué agregás réplicas o instancias de más.     |
 | Stateless vs Stateful                | Stateless: cada request es independiente. Stateful: el server guarda contexto entre requests.       | Al diseñar el web tier para escalar horizontalmente sin fricción. |
 
@@ -44,7 +43,7 @@ Que la aplicación aguante más tráfico del que aguanta hoy sin caerse.
 
 **Cómo funciona**
 
-- **Escalamiento vertical:** sumarle más CPU, RAM, etc. al mismo servidor. Es simple, no necesitás repartir tráfico entre nada, pero tiene techo — no podés sumar CPU infinita. Si el server es Node.js (single thread), esto me hace ruido: no tengo del todo claro hasta qué punto escalar verticalmente ayuda si el bottleneck termina siendo el thread único.
+- **Escalamiento vertical:** sumarle más CPU, RAM, etc. al mismo servidor. Es simple, no necesitás repartir tráfico entre nada, pero tiene techo — no podés sumar CPU infinita. Si el server es Node.js hay una trampa: un proceso de Node ejecuta JavaScript en un solo thread, así que sumarle cores a la máquina no lo hace más rápido por sí solo. Para aprovecharlos hay que correr varios procesos (el módulo `cluster`, PM2 o varios contenedores) o mover el trabajo pesado de CPU a `worker_threads`. Más RAM sí ayuda de una (más heap, más conexiones abiertas), y el I/O ya corre en paralelo en el thread pool de libuv.
 - **Escalamiento horizontal:** sumar más servidores al pool de recursos en lugar de agrandar uno solo. Suele necesitar un load balancer para repartir el tráfico.
 
 **Trade-offs / cuándo no usarlo**
@@ -57,30 +56,39 @@ Que la aplicación aguante más tráfico del que aguanta hoy sin caerse.
 
 > ¿Por qué elegirías escalamiento horizontal en vez de vertical para este sistema?
 
+**Cómo la respondería**
+
+Depende de la etapa. Para arrancar, vertical es lo más simple y suele alcanzar. Pasaría a horizontal cuando aparece alguna de estas tres cosas: necesito alta disponibilidad (una sola máquina es un SPOF), el tráfico supera lo que una máquina razonable aguanta, o la máquina grande empieza a salir más cara que varias chicas. La condición previa es que el web tier sea stateless; si no, primero hay que sacar el estado del servidor.
+
 </details>
 
-{/*
 <details>
 <summary><strong>Latencia vs Throughput</strong> — tiempo de una request vs requests por segundo</summary>
 
 **Problema que resuelve**
 
-TODO
+Hablar de performance con precisión. "El sistema es lento" puede querer decir que cada request tarda mucho, o que no da abasto con la cantidad de requests.
 
 **Cómo funciona**
 
-TODO
+- **Latencia:** cuánto tarda una request de punta a punta. Se mide en percentiles (p50, p95, p99) y no en promedio, porque el promedio esconde a los usuarios que esperan más.
+- **Throughput:** cuántas requests (o bytes) procesa el sistema por unidad de tiempo, típicamente QPS o RPS.
+
+Se relacionan con la ley de Little: requests en vuelo = throughput × latencia. Si la latencia sube y la concurrencia que aguantás es fija, el throughput baja.
 
 **Trade-offs / cuándo no usarlo**
 
-TODO
+Muchas optimizaciones mejoran una a costa de la otra. Agrupar trabajo en batches o meter una cola sube el throughput pero cada item espera más. Optimizar el promedio no arregla la cola larga (p99), que es la que sienten los usuarios cuando una página hace varias llamadas.
 
 **Pregunta típica de entrevista**
 
-TODO
+> ¿Tu sistema prioriza latencia o throughput?
+
+**Cómo la respondería**
+
+Depende del caso de uso, y lo bajaría a números. Un chat, un checkout o una búsqueda priorizan latencia: pondría un objetivo tipo "p99 por debajo de 200 ms". Procesar videos, generar reportes o ingerir eventos de analytics priorizan throughput: ahí importa cuántos items por segundo procesás, y está bien que cada uno tarde.
 
 </details>
-*/}
 
 <details>
 <summary><strong>SPOF y Redundancy</strong> — el punto que si falla, tira todo abajo</summary>
@@ -105,6 +113,10 @@ Redundancy cuesta plata y complejidad (sincronizar réplicas, decidir quién es 
 
 > ¿Dónde están los single points of failure en tu diseño y cómo los resolverías?
 
+**Cómo la respondería**
+
+Recorrería el diagrama de punta a punta preguntando por cada caja "si esto se cae, ¿qué pasa?". DNS: un proveedor gestionado con varios nameservers. Load balancer: un servicio gestionado multi-zona o un par activo-pasivo. Servidores de aplicación: varias instancias en distintas zonas de disponibilidad. Base de datos: réplica con failover automático. Cache: un cluster en vez de un nodo. Y si el negocio lo justifica, la región entera, con multi-data center. Después priorizaría por impacto, porque no todo vale lo mismo.
+
 </details>
 
 <details>
@@ -126,6 +138,10 @@ Stateless es lo que te permite meter un load balancer y escalar horizontalmente 
 **Pregunta típica de entrevista**
 
 > ¿Cómo diseñarías el web tier para que sea stateless?
+
+**Cómo la respondería**
+
+Sacando del servidor todo lo que sobreviva a una request. La sesión va a un store compartido como Redis, o en un token firmado (JWT) que viaja con cada request. Los archivos que suben los usuarios van a object storage (S3) y no al disco local. La configuración va por variables de entorno. Así cualquier instancia atiende cualquier request, el load balancer no necesita sticky sessions y el autoscaling puede agregar o matar instancias sin perder nada.
 
 </details>
 
@@ -149,15 +165,21 @@ Que no tengas que acordarte (ni tus usuarios) la IP de tus servidores.
 
 Por lo general son proveedores third-party que vinculan la IP de tus servidores a un nombre que le podés asignar. Ejemplo en AWS: `Route53`.
 
-{/*
+Además de resolver nombres, los DNS gestionados permiten políticas de ruteo: por peso, por latencia, por geolocalización o de failover con health checks.
+
 **Trade-offs / cuándo no usarlo**
 
-TODO
+- **TTL:** un TTL alto significa menos consultas y más cache, pero cualquier cambio (por ejemplo un failover) tarda en propagarse. Uno bajo hace el failover más rápido a cambio de más consultas.
+- Algunos clientes e ISPs cachean más de lo que dice el TTL, así que el DNS no sirve para cortar tráfico al instante.
+- Si dependés de un solo proveedor, el DNS mismo es un SPOF.
 
 **Pregunta típica de entrevista**
 
-TODO
-*/}
+> ¿Cómo harías failover entre regiones usando DNS?
+
+**Cómo la respondería**
+
+Con una política de failover: health checks contra la región principal y, si fallan, el DNS empieza a responder con la IP de la secundaria. Bajaría el TTL a 30–60 segundos para que el cambio se propague rápido, y aclararía que algunos clientes igual van a tardar más por su cache. Para cortes más rápidos hace falta algo por encima del DNS, como un load balancer global o anycast.
 
 </details>
 
@@ -182,6 +204,10 @@ Ventajas: aumenta la reliability (si un server cae, redirige el tráfico a uno s
 
 > ¿Qué pasa si el load balancer mismo se cae?
 
+**Cómo la respondería**
+
+Por eso el load balancer también tiene que ser redundante. On-premise, lo clásico es un par activo-pasivo que comparte una IP flotante: si el activo deja de mandar heartbeats, el pasivo toma la IP. En la nube, los load balancers gestionados (ELB, por ejemplo) ya corren en varias zonas de disponibilidad, así que ese problema lo resuelve el proveedor. También sumaría que el LB hace health checks a los servidores, y así saca del pool a los que fallan.
+
 </details>
 
 <details>
@@ -195,15 +221,20 @@ Que servir contenido estático (imágenes, CSS, HTML, JS) no dependa de la dista
 
 Es una red de servidores más chicos, los PoP (Points of Presence), distribuidos geográficamente — mucho más repartidos que los data centers. El cacheo suele basarse en el path, los query parameters y headers como el TTL (Time-to-Live). Ejemplo en AWS: `Cloudfront`.
 
-{/*
 **Trade-offs / cuándo no usarlo**
 
-TODO
+- Se paga por transferencia de datos: cachear cosas que casi nadie pide no conviene.
+- El contenido dinámico o personalizado por usuario no se cachea bien.
+- Invalidar es lento y a veces se cobra. Lo habitual es versionar los archivos (`app.3f2a1c.js`) en vez de invalidarlos.
+- Si el CDN se cae, tiene que haber forma de servir desde el origen.
 
 **Pregunta típica de entrevista**
 
-TODO
-*/}
+> ¿Cómo invalidás contenido del CDN cuando hacés un deploy?
+
+**Cómo la respondería**
+
+Evitando tener que invalidar. Los assets estáticos llevan un hash del contenido en el nombre, así que cada deploy genera URLs nuevas y se cachean "para siempre". El HTML, que es el que apunta a esos assets, va con un TTL corto o sin cache. La invalidación explícita la dejo como último recurso, para algo que se publicó por error.
 
 </details>
 
@@ -218,15 +249,20 @@ No querer resolver rate limiting, auth, SSL, whitelisting de IPs y reverse proxy
 
 Es un servicio fully-managed que actúa como middleware entre el cliente y tus servicios, y suele soportar rate limiting, autenticación, IP whitelisting, terminación de SSL, servir contenido estático y reverse proxy. Ejemplo en AWS: `Amazon API Gateway`.
 
-{/*
 **Trade-offs / cuándo no usarlo**
 
-TODO
+- Es un salto más en cada request, con algo de latencia extra.
+- Si no es redundante, es un SPOF, y como todo pasa por ahí también puede ser un cuello de botella.
+- Es tentador meter lógica de negocio en el gateway, y conviene no hacerlo: termina siendo un monolito escondido.
+- Costo por request y lock-in con el proveedor. Para un solo servicio, muchas veces alcanza con un load balancer o un reverse proxy.
 
 **Pregunta típica de entrevista**
 
-TODO
-*/}
+> ¿Qué diferencia hay entre un API Gateway y un load balancer?
+
+**Cómo la respondería**
+
+El load balancer reparte tráfico entre instancias iguales de un mismo servicio. El gateway es la puerta de entrada: rutea a servicios distintos según el path o el host y resuelve lo transversal (auth, rate limiting, SSL). No compiten, suelen estar los dos: el gateway manda a cada servicio, y cada servicio tiene su load balancer delante de sus instancias.
 
 </details>
 
@@ -245,44 +281,53 @@ Los data centers son instalaciones físicas con gran poder de cómputo, a difere
 - **Data synchronization:** si un data center se cae y redirigís el tráfico a otro, puede que ese otro no tenga la data a la que el usuario accedía — de ahí la necesidad de replicar datos entre regiones.
 - **Test y deployment:** hay que poder testear en las distintas regiones, no solo en una.
 
-{/*
 **Trade-offs / cuándo no usarlo**
 
-TODO
+- Duplicás infraestructura, y el costo sube bastante.
+- Replicar datos entre regiones tiene latencia: o aceptás consistencia eventual, o las escrituras se vuelven lentas.
+- **Activo-pasivo:** más simple, pero la región pasiva está ociosa y el failover tarda.
+- **Activo-activo:** usa todo, pero hay que resolver escrituras en conflicto sobre el mismo dato desde dos regiones.
+- A veces hay restricciones legales sobre dónde pueden vivir los datos (data residency).
 
 **Pregunta típica de entrevista**
 
-TODO
-*/}
+> ¿Activo-activo o activo-pasivo?
+
+**Cómo la respondería**
+
+Depende de cuánta caída y cuánta pérdida de datos tolera el negocio (RTO y RPO). Si unos minutos de caída son aceptables, activo-pasivo es más simple y barato. Si no, activo-activo, y para evitar conflictos asignaría a cada usuario una región "home" donde se escriben sus datos, mientras las demás solo leen réplicas.
 
 </details>
 
-{/*
 ## Estilos de arquitectura
 
 |                     | Monolito     | Microservicios | Serverless   | Event-driven |
 | ------------------- | ------------ | -------------- | ------------ | ------------ |
-| Cuándo usarlo       | {/ * TODO * /} | {/ * TODO * /}   | {/ * TODO * /} | {/ * TODO * /} |
-| Trade-off principal | {/ * TODO * /} | {/ * TODO * /}   | {/ * TODO * /} | {/ * TODO * /} |
+| Cuándo usarlo       | Equipo chico, producto temprano, dominio todavía difuso. | Varios equipos, dominios claros, partes con necesidades de escala distintas. | Tráfico irregular o bajo, tareas disparadas por eventos, poco tiempo para operar infra. | Varios consumidores reaccionan al mismo hecho, procesos que no necesitan respuesta inmediata. |
+| Trade-off principal | Simple de desarrollar, deployar y debuggear, pero todo escala y se despliega junto. | Deploy y escala independientes, a cambio de toda la complejidad de un sistema distribuido. | Pagás por uso y no administrás servidores, pero hay cold starts, límites de duración y lock-in. | Desacople y facilidad para sumar consumidores, a cambio de flujos difíciles de seguir y consistencia eventual. |
 
 <details>
 <summary><strong>Monolito</strong> — una sola unidad desplegable</summary>
 
 **Problema que resuelve**
 
-TODO
+Arrancar rápido sin pagar el costo de un sistema distribuido.
 
 **Cómo funciona**
 
-TODO
+Toda la aplicación vive en un solo código y se despliega como una unidad, normalmente contra una sola base de datos. Puede estar bien organizada por dentro: un **monolito modular** separa los dominios en módulos con límites claros, aunque compartan proceso y deploy.
 
 **Trade-offs / cuándo no usarlo**
 
-TODO
+Todo se despliega junto, así que un cambio chico obliga a deployar todo y un bug puede tirar la aplicación entera. Escala como bloque: si solo una parte necesita más recursos, igual replicás todo. Con muchos equipos trabajando en el mismo código, se empiezan a pisar.
 
 **Pregunta típica de entrevista**
 
-TODO
+> ¿Arrancarías este sistema con microservicios?
+
+**Cómo la respondería**
+
+Casi siempre no. Arrancaría con un monolito modular, con los dominios bien separados por dentro, y extraería un servicio cuando aparezca un dolor concreto: un equipo que necesita deployar a su ritmo, una parte con necesidades de escala muy distintas o una dependencia que conviene aislar. Separar antes de entender bien el dominio suele dejar los límites en el lugar equivocado.
 
 </details>
 
@@ -291,31 +336,32 @@ TODO
 
 **Problema que resuelve**
 
-TODO
+Que equipos y partes del sistema puedan evolucionar, deployar y escalar sin depender del resto.
 
 **Cómo funciona**
 
-TODO
+El sistema se parte en servicios chicos, cada uno dueño de un dominio (pagos, catálogo, usuarios) y de su propia base de datos. Se comunican por APIs o mensajes. Alrededor hace falta infraestructura que en un monolito no existe: service discovery, un API Gateway, observabilidad distribuida y pipelines de deploy por servicio.
 
 **Trade-offs / cuándo no usarlo**
 
-TODO
+Pasás a tener un sistema distribuido, con todo lo que eso implica: fallas parciales, latencia de red entre servicios, transacciones que cruzan varias bases y debugging que necesita tracing. Si los servicios comparten la misma base de datos, tenés lo peor de los dos mundos: un monolito distribuido.
 
 **Pregunta típica de entrevista**
 
-TODO
+> ¿Cómo manejás una operación que tiene que modificar datos en varios servicios?
+
+**Cómo la respondería**
+
+Evitaría las transacciones distribuidas (two-phase commit) y usaría una **saga**: una secuencia de transacciones locales, una por servicio, donde cada paso tiene una acción de compensación por si un paso posterior falla (si el pago falla, se libera el stock reservado). Se puede orquestar desde un coordinador o coreografiar con eventos. Para publicar esos eventos de forma confiable usaría el outbox pattern, y haría idempotentes a los consumidores.
 
 </details>
-*/}
 
 ## Comunicación entre servicios
 
-{/*
-|                     | Sync (REST/gRPC) | Cola de mensajes | Pub/Sub      | Event streaming |
-| ------------------- | ---------------- | ---------------- | ------------ | --------------- |
-| Cuándo usarlo       | {/ * TODO * /}     | {/ * TODO * /}     | {/ * TODO * /} | {/ * TODO * /}    |
-| Trade-off principal | {/ * TODO * /}     | {/ * TODO * /}     | {/ * TODO * /} | {/ * TODO * /}    |
-*/}
+|                     | Sync (REST/gRPC) | Cola de mensajes | Pub/Sub | Event streaming |
+| ------------------- | ---------------- | ---------------- | ------- | --------------- |
+| Cuándo usarlo       | Necesitás la respuesta para seguir (consultar un saldo). | Trabajo que puede hacerse después, una vez por mensaje (mandar emails, procesar imágenes). | Un hecho le interesa a varios (usuario registrado: email, analytics, CRM). | Mucho volumen, orden por clave y posibilidad de reprocesar el historial (Kafka, Kinesis). |
+| Trade-off principal | Simple, pero acopla disponibilidad y latencia: si el otro se cae, vos también. | Absorbe picos y desacopla, pero suma latencia y hay que manejar reintentos y duplicados. | Sumás consumidores sin tocar al productor, pero el flujo cuesta más de seguir. | Log durable y re-leíble, pero más infraestructura y conceptos (particiones, offsets, consumer groups). |
 
 <details>
 <summary><strong>Colas de mensajes</strong> — desacopla productor y consumidor</summary>
@@ -330,40 +376,50 @@ Es un componente que vive en memoria y permite comunicación asíncrona entre pa
 
 ![Diagrama de una cola de mensajes: el producer publica mensajes en la queue, el consumer los consume de forma asíncrona](/blog/system-design-interviews/colas-de-mensajes.svg)
 
-{/*
 **Trade-offs / cuándo no usarlo**
 
-TODO — at-least-once vs at-most-once, dead-letter queues, quedan pendientes de profundizar.
+- **Garantías de entrega:** *at-most-once* puede perder mensajes, *at-least-once* puede entregarlos duplicados (es lo más común) y *exactly-once* es caro y limitado. En la práctica se usa at-least-once con consumidores idempotentes.
+- **Dead-letter queue:** un mensaje que falla N veces pasa a otra cola para revisarlo a mano, así no bloquea al resto ni se reintenta para siempre.
+- El orden no está garantizado, salvo en colas FIFO, que tienen menos throughput.
+- Hay que monitorear cuántos mensajes esperan en la cola: si crece sin parar, los consumidores no dan abasto.
 
 **Pregunta típica de entrevista**
 
-TODO
-*/}
+> ¿Qué pasa si el consumer procesa el mismo mensaje dos veces?
+
+**Cómo la respondería**
+
+Hay que asumir que va a pasar y hacer al consumer idempotente: que procesar el mismo mensaje dos veces deje el mismo resultado que procesarlo una. Formas de lograrlo: cada mensaje lleva un id y el consumer guarda los ids ya procesados, usar upserts en vez de inserts, o una idempotency key en la operación final (por ejemplo, el cobro). El caso a evitar es cobrarle dos veces a alguien porque se reintentó un mensaje.
 
 </details>
 
-{/*
 <details>
 <summary><strong>Eventos (event-driven)</strong> — reaccionar a hechos que ya pasaron</summary>
 
 **Problema que resuelve**
 
-TODO
+Que quien produce algo no tenga que conocer ni llamar a todos los que les importa.
 
 **Cómo funciona**
 
-TODO
+Un servicio publica un **evento**, un hecho que ya pasó y se nombra en pasado (`PedidoCreado`), en un broker. Los servicios interesados se suscriben y reaccionan por su cuenta: uno manda el email, otro actualiza el stock, otro registra la métrica. Es distinto de un **comando** (`CrearFactura`), que le pide algo a un destinatario concreto.
 
 **Trade-offs / cuándo no usarlo**
 
-TODO
+- Todo es eventualmente consistente: por un rato, cada servicio puede tener una versión distinta.
+- Seguir qué pasó cuesta más. Hacen falta correlation ids y tracing.
+- El formato de los eventos es un contrato, así que hay que versionarlo con cuidado.
+- Hay que manejar duplicados y eventos que llegan desordenados.
 
 **Pregunta típica de entrevista**
 
-TODO
+> ¿Cómo te asegurás de que el evento se publique si la transacción en la base se confirmó?
+
+**Cómo la respondería**
+
+Con el **outbox pattern**. En la misma transacción que guarda el cambio, escribo el evento en una tabla `outbox`. Después, un proceso aparte lee esa tabla y publica al broker, o se usa change data capture (Debezium, por ejemplo). Así no puede pasar que se guarde el pedido y se pierda el evento, ni al revés. Como el publicador puede reintentar, los consumidores tienen que ser idempotentes.
 
 </details>
-*/}
 
 ## Capa de datos
 
@@ -395,6 +451,10 @@ Las relacionales garantizan ACID compliance; las no relacionales suelen sacrific
 
 > ¿Por qué elegirías una base NoSQL en vez de una relacional para este caso?
 
+**Cómo la respondería**
+
+Mi default es una relacional (Postgres) hasta tener una razón concreta para cambiar. Elegiría NoSQL si los accesos son por clave y conozco los patrones de antemano, si necesito escalar escrituras a un volumen que una relacional no aguanta, o si el esquema cambia mucho por registro: sesiones, carritos o feeds, por ejemplo. Si hay relaciones fuertes y transacciones que importan, como pagos o inventario, me quedo con SQL.
+
 </details>
 
 <details>
@@ -415,6 +475,10 @@ Ventajas de replicar: más performance (se procesan más consultas en paralelo),
 **Pregunta típica de entrevista**
 
 > ¿Qué pasa si la base maestra se cae antes de que la réplica se ponga al día?
+
+**Cómo la respondería**
+
+Depende de si la replicación es sincrónica o asincrónica. Con asincrónica, lo más común, las escrituras que la maestra confirmó y no llegó a replicar se pierden al promover la réplica. Para achicar ese riesgo está la replicación semi-sincrónica (al menos una réplica confirma antes de responder) y los backups con el log de escrituras. Hay un tema relacionado: el replication lag. Un usuario que escribe y lee enseguida puede no ver su propio cambio, así que esas lecturas conviene mandarlas a la maestra.
 
 </details>
 
@@ -440,6 +504,10 @@ Complejidades que suma:
 **Pregunta típica de entrevista**
 
 > ¿Qué usarías como sharding key acá, y qué pasa si esa key genera un shard mucho más cargado que los demás?
+
+**Cómo la respondería**
+
+Buscaría una key con muchos valores distintos, que reparta parejo y que coincida con cómo se consultan los datos: `user_id` si casi todo se lee por usuario. Evitaría un timestamp, porque todas las escrituras nuevas caerían en el mismo shard. Si una key se vuelve caliente (el celebrity problem), se puede subdividir esa key agregándole un sufijo, darle un shard propio o poner una cache delante. Consistent hashing con nodos virtuales ayuda a rebalancear sin mover todos los datos.
 
 </details>
 
@@ -470,6 +538,10 @@ Es un espacio de almacenamiento temporal en memoria. Se puede aplicar en distint
 
 > ¿Cómo mantenés la cache consistente con la base de datos?
 
+**Cómo la respondería**
+
+Lo más común es **cache-aside**: leo de la cache y, si no está, voy a la base y la guardo. Al escribir, actualizo la base e invalido la key en vez de actualizarla, para evitar carreras entre escrituras. El TTL queda como red de seguridad por si alguna invalidación se pierde. Otras opciones: **write-through**, que escribe en cache y base a la vez, y **write-behind**, que escribe primero en cache y después en la base, más rápido pero con riesgo de perder datos. También mencionaría el cache stampede: muchas requests que fallan a la vez y van todas a la base. Se resuelve con un lock o dejando que una sola request recalcule.
+
 </details>
 
 <details>
@@ -487,11 +559,13 @@ Se agrega información redundante, que en un modelo normalizado estaría en otra
 
 Se pierde algo de integridad de los datos (la información duplicada se puede desincronizar), pero se gana en performance al evitar el join.
 
-{/*
 **Pregunta típica de entrevista**
 
-TODO
-*/}
+> ¿Cuándo desnormalizarías y cómo mantenés sincronizados los datos duplicados?
+
+**Cómo la respondería**
+
+Cuando se lee muchísimo más de lo que se escribe y el join es el cuello de botella medido, no supuesto. Para sincronizar hay tres caminos: actualizar las dos copias en la misma transacción (simple, pero las escrituras son más caras), actualizar la copia de forma asíncrona con eventos o jobs (aceptando consistencia eventual) o usar vistas materializadas si la base lo soporta.
 
 </details>
 
@@ -525,6 +599,10 @@ En la práctica, partition tolerance no es opcional en un sistema distribuido �
 
 > ¿Este sistema necesita ser CP o AP? ¿Por qué?
 
+**Cómo la respondería**
+
+Lo decidiría por tipo de dato, no para el sistema entero. Saldos, stock o reservas de asientos: CP, prefiero devolver un error a vender dos veces lo mismo. Likes, contadores de vistas o un feed: AP, no pasa nada si alguien ve un número un poco viejo. Si da el tiempo, mencionaría PACELC: aunque no haya partición, igual elegís entre latencia y consistencia.
+
 </details>
 
 <details>
@@ -553,33 +631,48 @@ ACID da garantías fuertes pero cuesta en performance y disponibilidad cuando el
 
 > ¿Qué pasa en tu diseño si dos transacciones concurrentes modifican el mismo registro?
 
+**Cómo la respondería**
+
+El riesgo es el *lost update*: las dos leen el mismo valor y la segunda pisa a la primera. Hay dos formas de evitarlo. **Locking pesimista** bloquea la fila al leerla (`SELECT ... FOR UPDATE`), y conviene cuando el conflicto es frecuente. **Locking optimista** agrega una columna `version`: la actualización solo se aplica si la versión no cambió y, si cambió, se reintenta. Conviene cuando el conflicto es raro. En bases NoSQL, lo equivalente son las escrituras condicionales (compare-and-set).
+
 </details>
 
 ## Patrones de resiliencia
 
 | Concepto        | Resumen                                                                  | Cuándo importa                                                     |
 | --------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Circuit Breaker | Deja de llamar a un servicio que está fallando y falla rápido.           | Cuando dependés de servicios que pueden caerse o ponerse lentos.   |
+| Retry / Backoff | Reintenta fallas transitorias esperando cada vez más.                    | Para errores pasajeros de red o de un servicio sobrecargado.       |
 | Rate Limiting   | Controla cuánto tráfico dejás pasar por cliente o por ventana de tiempo. | Para evitar DoS, sobrecarga y costos innecesarios contra terceros. |
 
-{/*
 <details>
 <summary><strong>Circuit Breaker</strong> — corta llamadas a un servicio que está fallando</summary>
 
 **Problema que resuelve**
 
-TODO
+Que un servicio caído o lento arrastre a los que lo llaman: threads esperando timeouts, recursos agotados y una falla en cascada.
 
 **Cómo funciona**
 
-TODO — estados closed / open / half-open.
+Es un wrapper alrededor de las llamadas a otro servicio, con tres estados:
+
+- **Closed:** las llamadas pasan normal y se cuentan los errores.
+- **Open:** si los errores superan un umbral, deja de llamar y falla al instante durante un tiempo, sin esperar al timeout.
+- **Half-open:** pasado ese tiempo, deja pasar unas pocas llamadas de prueba. Si salen bien, vuelve a closed; si no, vuelve a open.
+
+Mientras está abierto se puede responder con un fallback: un dato cacheado, un valor por defecto o la feature apagada.
 
 **Trade-offs / cuándo no usarlo**
 
-TODO
+Hay que calibrar umbrales y tiempos: muy sensible se abre por nada, muy laxo no protege. Fallar rápido significa que el usuario ve un error o una versión degradada. Solo tiene sentido para fallas del servicio (timeouts, 5xx), no para errores del cliente (4xx).
 
 **Pregunta típica de entrevista**
 
-TODO
+> ¿Qué hacés si un servicio del que dependés empieza a responder lento?
+
+**Cómo la respondería**
+
+Primero, timeouts en todas las llamadas: sin timeout, un servicio lento te contagia. Después, un circuit breaker para dejar de insistir mientras está mal, con un fallback razonable. Y bulkheads, es decir, pools de conexiones o threads separados por dependencia, para que una sola no se coma todos los recursos.
 
 </details>
 
@@ -588,22 +681,27 @@ TODO
 
 **Problema que resuelve**
 
-TODO
+Las fallas transitorias (un timeout, un 503, un corte de red de un segundo) que se resuelven solas si esperás un poco.
 
 **Cómo funciona**
 
-TODO
+Se reintenta con **backoff exponencial**: 100 ms, 200 ms, 400 ms, y así, con un máximo de intentos. Se le suma **jitter**, un componente aleatorio en la espera, para que todos los clientes que fallaron a la vez no reintenten exactamente al mismo tiempo. Solo se reintentan errores transitorios (5xx, timeouts, y 429 respetando el `Retry-After`), nunca un 400.
 
 **Trade-offs / cuándo no usarlo**
 
-TODO
+- Los reintentos le suman carga a un servicio que ya está mal y pueden terminar de tirarlo (retry storm). Por eso se combinan con un circuit breaker.
+- Si cada capa reintenta 3 veces, tres capas son 27 llamadas.
+- Solo es seguro reintentar operaciones idempotentes.
 
 **Pregunta típica de entrevista**
 
-TODO
+> ¿Es seguro reintentar un POST que cobra un pago?
+
+**Cómo la respondería**
+
+Solo si la operación es idempotente, y un POST de pago no lo es por defecto. La solución es una **idempotency key**: el cliente genera un id único por intento de pago y lo manda en cada reintento. El servidor guarda el resultado asociado a esa key y, si la vuelve a ver, devuelve el mismo resultado en vez de cobrar de nuevo. Es como lo hace Stripe.
 
 </details>
-*/}
 
 <details>
 <summary><strong>Rate Limiting</strong> — controlar cuánto tráfico dejás pasar</summary>
@@ -629,36 +727,42 @@ Beneficios: evita que un ataque DoS agote tus recursos, reduce costos (important
 
 > ¿Cómo implementarías rate limiting en un sistema con múltiples servidores?
 
+**Cómo la respondería**
+
+Con un contador compartido en Redis, para que el límite sea global y no por instancia. Para un fixed window alcanza con `INCR` + `EXPIRE`; para token bucket o sliding window, un script Lua, así la operación es atómica. La key depende de qué limitás: usuario, API key o IP. Si hay un API Gateway, muchas veces conviene hacerlo ahí. Al superar el límite, respondería 429 con los headers de arriba. Y definiría qué pasa si Redis no responde: dejar pasar (fail open) o bloquear (fail closed), según qué es peor para el negocio.
+
 </details>
 
-{/*
 ## Observabilidad
 
-| Concepto      | Resumen      | Cuándo importa |
-| ------------- | ------------ | -------------- |
-| Logs          | {/ * TODO * /} | {/ * TODO * /}   |
-| Métricas      | {/ * TODO * /} | {/ * TODO * /}   |
-| Tracing       | {/ * TODO * /} | {/ * TODO * /}   |
-| Health checks | {/ * TODO * /} | {/ * TODO * /}   |
+| Concepto      | Resumen | Cuándo importa |
+| ------------- | ------- | -------------- |
+| Logs          | Registro de eventos puntuales, con contexto (estructurados en JSON y con request id). | Para investigar qué pasó en una request concreta. |
+| Métricas      | Números agregados en el tiempo: latencia p99, tasa de errores, QPS, uso de CPU. | Para dashboards y alertas: saber que algo anda mal. |
+| Tracing       | El recorrido de una request por varios servicios, con el tiempo de cada tramo. | Para encontrar dónde se va el tiempo en un sistema distribuido. |
+| Health checks | Un endpoint que dice si la instancia está viva y lista para recibir tráfico. | Para que el load balancer o el orquestador saquen instancias enfermas. |
 
 <details>
 <summary><strong>Distributed tracing</strong> — seguir una request a través de varios servicios</summary>
 
 **Problema que resuelve**
 
-TODO
+En un sistema con muchos servicios, una request lenta puede pasar por cinco de ellos, y con logs sueltos no hay forma de saber cuál es el culpable.
 
 **Cómo funciona**
 
-TODO
+Cuando la request entra al sistema se genera un **trace id**, que viaja en los headers de cada llamada siguiente (el estándar es `traceparent`, de W3C). Cada servicio registra **spans**: qué hizo, cuándo empezó y terminó, y cuál es su span padre. Un backend (Jaeger, Grafana Tempo, AWS X-Ray) arma el árbol completo. Hoy lo habitual es instrumentar con OpenTelemetry.
 
 **Trade-offs / cuándo no usarlo**
 
-TODO
+Guardar todas las trazas es caro, así que se hace **sampling**: decidir al principio qué porcentaje guardar (head-based) o decidir al final, quedándose con las lentas o con error (tail-based). Además, todos los servicios tienen que propagar el contexto: uno solo que no lo haga corta la traza.
 
 **Pregunta típica de entrevista**
 
-TODO
+> Una request tarda 3 segundos y pasa por cinco servicios: ¿cómo encontrás el cuello de botella?
+
+**Cómo la respondería**
+
+Buscaría la traza de esa request (o de las lentas en general) y miraría qué span se lleva la mayor parte del tiempo, y si los tramos corren en serie cuando podrían ir en paralelo. Con el trace id iría a los logs de ese servicio para ver el detalle, y a sus métricas para saber si es un problema de esa request o de todo el servicio en ese momento: CPU, conexiones a la base, una dependencia lenta.
 
 </details>
-*/}
