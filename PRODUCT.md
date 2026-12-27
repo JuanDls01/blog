@@ -22,20 +22,21 @@ An industrial-engineering-trained software engineer who builds complex, scalable
 
 - Content is authored as MDX/Markdown files in `src/content/`, bilingual by filename convention (`.en.mdx`, `.es.mdx`).
 - Experience, bio, and UI strings are sourced from `src/i18n/messages/{en,es}.json`, not hardcoded in components.
-- The "Beyond code" section pulls live running-training data from intervals.icu via an API key (`INTERVALS_API_KEY`); the section renders without metrics when unset.
+- Home photos for the film strip live in `src/lib/gallery.ts` (files under `public/gallery/`); the section hides while the list is empty.
+- Posts carry a `category` (`dev` or `travel`) that sorts them into the home's folders.
 - Deployed on Vercel at juanidls.dev; uses Vercel Analytics/Speed Insights, dynamic OG image generation, sitemap/robots/JSON-LD for SEO.
 
 ## Capabilities and Constraints
 
 - Must stay bilingual (en/es) via `next-intl` — no English-only surfaces.
 - MDX support with syntax highlighting (Shiki), math (KaTeX), and remark-gfm.
-- Light/dark theming via `next-themes`.
-- Tailwind v4, Geist font family.
+- Dark only: the clouds banner is built for a dark ground, so there is no light theme or toggle.
+- Tailwind v4, Roboto and Roboto Mono (the CV PDF and OG image still use Geist).
 
 ## Brand Commitments
 
 - Name: Juani De los Santos.
-- Pixel-art banner motif (currently a forest/dino-night pair on the homepage hero, swapped for light/dark) is a committed visual direction — future work should preserve the pixel-art style. The specific dino graphic itself is not locked and can be swapped for a different pixel-art scene/character.
+- ASCII motif: the home banner renders Juani's clouds cover as animated, coloured ASCII, and a corner ghost in the banner's colours talks about Juani when clicked. Future decorative work should stay in that palette and ASCII language.
 - Contact channels: email (juanignaciodelossantos01@gmail.com), GitHub, LinkedIn, X/Twitter.
 
 ## Evidence on Hand

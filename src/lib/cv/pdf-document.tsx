@@ -316,7 +316,8 @@ export function CvDocument({ content, locale }: { content: CvContent; locale: st
                 <View key={job.key} style={styles.expItem}>
                   <View style={styles.expHead}>
                     <Text style={styles.expCompany}>
-                      {job.company} <Text style={styles.expRole}>— {job.role}</Text>
+                      {job.company}
+                      {job.employment ? ` · ${job.employment}` : ""} <Text style={styles.expRole}>— {job.role}</Text>
                     </Text>
                     <Text style={styles.expPeriod}>{job.period}</Text>
                   </View>

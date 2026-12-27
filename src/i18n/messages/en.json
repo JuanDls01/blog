@@ -10,39 +10,68 @@
     "work": "Work",
     "blog": "Blog",
     "skipToContent": "Skip to content",
-    "downloadCv": "Download CV"
+    "downloadCv": "CV",
+    "downloadCvTooltip": "Download PDF"
   },
   "home": {
     "role": "Software Engineer",
     "bio": "I turn complex problems into simple, scalable software with <strong>Next.js</strong>, <strong>NestJS</strong> and <strong>AWS</strong>. My industrial engineering background shapes how I work: I break the problem down and ship the simplest solution that works.",
     "availableStatus": "Available for work",
-    "nowLabel": "Now",
-    "present": "Now",
-    "now": "FullStack at <geoactio>GeoActio</geoactio>, building <estacionar>EstacionAR</estacionar> at night.",
-    "sections": {
-      "experience": "Experience",
-      "beyond": "Beyond code",
-      "contact": "Contact"
+    "headline": "Co-founder at <b>ShippersLab</b> · FullStack at <b>GeoActio</b>",
+    "present": "Present",
+    "duration": {
+      "years": "{count, plural, one {# yr} other {# yrs}}",
+      "months": "{count, plural, one {# mo} other {# mos}}"
     },
-    "experience": {
+    "jobs": {
+      "shipperslab": {
+        "role": "Forward Deployed Engineer | Co-founder",
+        "meta": "Part-time · Buenos Aires",
+        "summary": "Co-founder"
+      },
+      "coderhouse": {
+        "role": "Sr. FullStack Developer",
+        "meta": "",
+        "summary": "Sr. FullStack Developer"
+      },
       "geoactio": {
         "role": "FullStack Engineer",
-        "summary": "Public transport ticketing for Spain. Multi-brand theming and end-to-end purchase flows with Next.js."
+        "meta": "Freelance · Buenos Aires",
+        "summary": "FullStack"
       },
-      "crombieAiLead": {
-        "role": "AI Lead Engineer",
-        "summary": "Led the Center of Excellence designing AI agents and workflows. Vercel AI SDK, AWS Bedrock, Langchain."
+      "crombie": {
+        "role": "FullStack Software Engineer",
+        "meta": "Full-time · Santa Fe",
+        "summary": "FullStack Software Engineer"
       }
     },
-    "beyond": {
-      "body": "When I'm not coding, I train. This year I set out to run the Buenos Aires Half Marathon, so my weeks are split between the gym and increasingly long runs.",
-      "stats": "{recentKm} km in the last 4 weeks · {recentRuns, plural, one {# run} other {# runs}} · {ytdKm} km this year",
-      "longestRun": "Longest run: {km} km — {pct}% of the way to 21K",
-      "perWeek": "km / week"
+    "sections": {
+      "gallery": "Gallery"
     },
-    "contactIntro": "Interested in working together, or just want to talk frontend and AI?",
-    "getInTouch": "Get in touch",
-    "seeFullExperience": "See full experience"
+    "writing": {
+      "folders": {
+        "dev": "dev",
+        "travel": "travel"
+      },
+      "new": "new",
+      "draft": "draft",
+      "root": "writing",
+      "more": "see more"
+    },
+    "bot": {
+      "label": "Talk to Juani's bot",
+      "lines": [
+        "Hi. I'm Juani's ghost. Boo.",
+        "Right now he's building ShippersLab.",
+        "He just got back from New York. The post is on its way.",
+        "Want the real one? His email is in the links up top."
+      ]
+    },
+    "seeFullExperience": "See full experience",
+    "headlineConnector": "at",
+    "employment": {
+      "freelance": "Freelance"
+    }
   },
   "work": {
     "title": "Work",
@@ -51,12 +80,13 @@
       "education": "Education"
     },
     "positions": {
-      "estacionarFounder": {
-        "role": "Founder & Engineer",
+      "shipperslabFde": {
+        "role": "Forward Deployed Engineer | Co-founder",
         "highlights": [
-          "Building estacionar.me, a parking reservation platform for Argentina: drivers discover and book parking spots, operators manage their garages.",
-          "Owning the full product: an Expo (React Native) driver app, a Next.js operator dashboard and a Hono + tRPC API.",
-          "PostgreSQL with PostGIS and Drizzle ORM, deployed to AWS (Lambda, RDS, S3, CloudFront) with SST."
+          "We build custom software for small businesses and retailers: management systems, integrations, WhatsApp bots and websites.",
+          "I work across engineering and product, and talk directly with each client about what needs to be built.",
+          "EventOps: management system that event production companies use to organize their calendar, staff and finances.",
+          "Tuturnero: online booking for small businesses. Owners set their days and hours and share the link on Instagram, WhatsApp or with a QR code at the counter."
         ]
       },
       "geoactioFrontend": {
@@ -123,7 +153,8 @@
         "degree": "Full Stack Web Developer",
         "note": "Intensive full-time program: JavaScript, React, Node.js, SQL."
       }
-    }
+    },
+    "internship": "Internship"
   },
   "cv": {
     "role": "Software Engineer",
@@ -139,6 +170,15 @@
     },
     "profileSummary": "I turn complex problems into simple, scalable software. Industrial engineering left me with a method: break it down, understand the constraints, and solve with the minimum necessary. Working across different products and domains taught me that the best tool is usually the one the context calls for, not the one I already know.",
     "experience": {
+      "shipperslab": {
+        "role": "Forward Deployed Engineer | Co-founder",
+        "bullets": [
+          "We build custom software for small businesses and retailers: management systems, integrations, WhatsApp bots and websites.",
+          "I work across engineering and product, and talk directly with each client about what needs to be built.",
+          "EventOps: management system that event production companies use to organize their calendar, staff and finances.",
+          "Tuturnero: online booking for small businesses. Owners set their days and hours and share the link on Instagram, WhatsApp or with a QR code at the counter."
+        ]
+      },
       "geoactio": {
         "role": "FullStack Engineer",
         "bullets": [
@@ -191,7 +231,7 @@
   },
   "blog": {
     "title": "Blog",
-    "intro": "Thoughts on software development, web performance, and the technologies I work with.",
+    "intro": "Notes on what I learn as an engineer, what we build at ShippersLab, and a few trips.",
     "draft": "Draft",
     "readingTime": "{minutes} min read",
     "updated": "Updated {date}",
@@ -204,8 +244,11 @@
     "morePosts": "More posts"
   },
   "notFound": {
-    "title": "404 — Page not found",
-    "description": "The page you are looking for does not exist.",
-    "backHome": "Back to home"
+    "title": "Page not found",
+    "description": "This address does not exist, or it moved. This is what you can open:",
+    "missing": "not found"
+  },
+  "footer": {
+    "time": "<time></time> in Buenos Aires"
   }
 }

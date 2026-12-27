@@ -24,6 +24,8 @@ const frontmatterSchema = z.object({
   published: z.boolean().default(false),
   image: z.string().optional(),
   tags: z.array(z.string()).default([]),
+  /** Folder the post is listed under on the home page */
+  category: z.enum(["dev", "travel"]).default("dev"),
 });
 
 export type PostMetadata = z.infer<typeof frontmatterSchema>;
@@ -192,6 +194,16 @@ export function extractHeadings(content: string): Heading[] {
   }
 
   return headings;
+}
+
+/** Compact month and year, e.g. "dic '26" / "Dec '26", for ledger-style rows. */
+export function formatShortDate(date: string, locale: string) {
+  const d = new Date(`${date.slice(0, 10)}T00:00:00`);
+  const month = d
+    .toLocaleDateString(locale === "es" ? "es-AR" : "en-US", { month: "short" })
+    .replace(".", "")
+    .replace(/^sept$/, "sep");
+  return `${month} '${String(d.getFullYear()).slice(2)}`;
 }
 
 export function formatDate(date: string, locale: PostLocale = "en") {

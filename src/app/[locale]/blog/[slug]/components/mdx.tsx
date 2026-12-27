@@ -7,6 +7,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { highlightCode } from "@/lib/shiki";
 import { CopyButton } from "./copy";
+import { LinkPreview } from "./link-preview";
 import { Callout, Note, Tip, Warning, Danger, Info, Success } from "./callout";
 import { cn, slugify } from "@/lib/utils";
 
@@ -173,6 +174,7 @@ const components = {
   Image: RoundedImage,
   img: MarkdownImage,
   Toc,
+  LinkPreview,
   Callout,
   Note,
   Tip,

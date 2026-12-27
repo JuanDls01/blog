@@ -1,48 +1,38 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { canonicalUrl, languageAlternates } from "@/lib/site";
+import { orderedExperience, experiencePeriod } from "@/lib/experience";
 import { Kicker } from "@/components/ui/kicker";
+import { CompanyLogo } from "@/components/ui/company-logo";
 import { MetaText } from "@/components/ui/meta-text";
 import { PageTitle } from "@/components/ui/page-title";
 
-type PositionMeta = {
-  key: string;
+const positionsByJob: Record<string, string[]> = {
+  shipperslab: ["shipperslabFde"],
+  geoactio: ["geoactioFrontend"],
+  crombie: ["crombieAiLead", "crombiePuma", "crombieInstructor", "crombieSsrFullstack", "crombieJrFullstack"],
 };
 
-type JobMeta = {
-  company: string;
-  period: string;
-  positions: PositionMeta[];
-};
-
-const jobsMeta: JobMeta[] = [
-  {
-    company: "EstacionAR",
-    period: "2026 — Now",
-    positions: [{ key: "estacionarFounder" }],
-  },
-  {
-    company: "GeoActio",
-    period: "Jul 2025 — Now",
-    positions: [{ key: "geoactioFrontend" }],
-  },
-  {
-    company: "Crombie",
-    period: "Nov 2022 — Jul 2025",
-    positions: [
-      { key: "crombieAiLead" },
-      { key: "crombiePuma" },
-      { key: "crombieInstructor" },
-      { key: "crombieSsrFullstack" },
-      { key: "crombieJrFullstack" },
-    ],
-  },
-  {
-    company: "CAGSA",
-    period: "Jan 2021 — Jan 2022",
-    positions: [{ key: "cagsaIntern" }],
-  },
-];
+/** One role inside a company: its title and what was done there. */
+function Role({ role, highlights }: { role: string; highlights: string[] }) {
+  return (
+    <li>
+      <p className="text-[14.5px] font-medium">{role}</p>
+      {highlights.length > 0 && (
+        <ul className="mt-2 flex flex-col gap-1.5">
+          {highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="relative pl-4 text-[13.5px] text-muted before:absolute before:left-0 before:text-faint before:content-['—']"
+            >
+              {highlight}
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
 
 const educationMeta = [
   {
@@ -77,6 +67,7 @@ const WorkPage = async ({
 }) => {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "work" });
+  const tHome = await getTranslations({ locale, namespace: "home" });
 
   return (
     <section className="reveal">
@@ -84,35 +75,73 @@ const WorkPage = async ({
       <p className="text-muted mt-3">{t("intro")}</p>
 
       <div className="mt-10 flex flex-col gap-10">
-        {jobsMeta.map((job) => (
+        {orderedExperience().map((job) => (
           <div key={job.company}>
-            <div className="flex items-baseline justify-between gap-4 pb-4 mb-4 border-b border-line">
-              <Kicker>{job.company}</Kicker>
-              <MetaText nowrap>{job.period}</MetaText>
+            <div className="mb-5 flex items-center gap-3 border-b border-line pb-4">
+              <a
+                href={job.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={-1}
+                aria-hidden
+                className="transition-opacity duration-150 hover:opacity-85"
+              >
+                <CompanyLogo logo={job.logo} className="size-9 rounded-[8px]" />
+              </a>
+              <div className="min-w-0 flex-1">
+                <a
+                  href={job.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[15px] font-medium text-fg transition-colors duration-150 hover:text-muted"
+                >
+                  {job.company}
+                </a>
+                <p className="text-[13px] text-muted">
+                  {job.employment && `${tHome(`employment.${job.employment}`)} · `}
+                  <span className="tabular-nums">{experiencePeriod(job, locale, tHome("present"))}</span>
+                </p>
+              </div>
             </div>
-            <ul className="flex flex-col gap-6">
-              {job.positions.map((position) => (
-                <li key={position.key}>
-                  <p className="text-[14.5px] font-medium">
-                    {t(`positions.${position.key}.role`)}
-                  </p>
-                  <ul className="mt-2 flex flex-col gap-1.5">
-                    {(
-                      t.raw(`positions.${position.key}.highlights`) as string[]
-                    ).map((highlight) => (
-                      <li
-                        key={highlight}
-                        className="text-[13.5px] text-muted pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-faint"
-                      >
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
+            <ul className="flex flex-col gap-6 sm:pl-12">
+              {positionsByJob[job.key] ? (
+                positionsByJob[job.key].map((position) => (
+                  <Role
+                    key={position}
+                    role={t(`positions.${position}.role`)}
+                    highlights={t.raw(`positions.${position}.highlights`) as string[]}
+                  />
+                ))
+              ) : (
+                <Role role={tHome(`jobs.${job.key}.role`)} highlights={[]} />
+              )}
             </ul>
           </div>
         ))}
+
+        <div>
+          <div className="mb-5 flex items-center gap-3 border-b border-line pb-4">
+            <CompanyLogo
+              logo={{ src: "/home/logos/cagsa.svg", bg: "#302783", inset: "12%" }}
+              className="size-9 rounded-[8px]"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-[15px] font-medium text-fg">CAGSA</p>
+              <p className="text-[13px] text-muted">
+                {t("internship")} ·{" "}
+                <span className="tabular-nums">
+                  {experiencePeriod({ start: "2021-01", end: "2021-12" }, locale, tHome("present"))}
+                </span>
+              </p>
+            </div>
+          </div>
+          <ul className="flex flex-col gap-6 sm:pl-12">
+            <Role
+              role={t("positions.cagsaIntern.role")}
+              highlights={t.raw("positions.cagsaIntern.highlights") as string[]}
+            />
+          </ul>
+        </div>
 
         <div>
           <Kicker className="mb-4">{t("sections.education")}</Kicker>

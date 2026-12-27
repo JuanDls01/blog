@@ -4,8 +4,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { baseUrl } from "@/lib/site";
-import { Navbar } from "@/components/navigation/bar";
 import { SiteShell } from "@/components/site/shell";
+import { SoundBinder } from "@/components/sound/sound";
+import { BotFace } from "@/components/bot/face";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -88,12 +89,15 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const t = await getTranslations({ locale, namespace: "nav" });
+  const tHome = await getTranslations({ locale, namespace: "home" });
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <SiteShell nav={<Navbar />} skipToContentLabel={t("skipToContent")}>
+      <SiteShell skipToContentLabel={t("skipToContent")}>
         {children}
       </SiteShell>
+      <SoundBinder />
+      <BotFace lines={tHome.raw("bot.lines") as string[]} label={tHome("bot.label")} />
     </NextIntlClientProvider>
   );
 }
