@@ -6,7 +6,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
 import { canonicalUrl, languageAlternates } from "@/lib/site";
-import { getBlogPosts, type PostLocale } from "@/lib/posts";
+import { formatShortDate, getBlogPosts, type PostLocale } from "@/lib/posts";
 import { gallery } from "@/lib/gallery";
 import { orderedExperience, experiencePeriod } from "@/lib/experience";
 import { Kicker } from "@/components/ui/kicker";
@@ -43,15 +43,6 @@ const socials = [
 
 const NEW_POST_DAYS = 45;
 
-function shortDate(date: string, locale: string) {
-  const d = new Date(`${date}T00:00:00`);
-  const month = d
-    .toLocaleDateString(locale === "es" ? "es-AR" : "en-US", { month: "short" })
-    .replace(".", "")
-    .replace(/^sept$/, "sep");
-  return `${month} '${String(d.getFullYear()).slice(2)}`;
-}
-
 export default async function Page({
   params: { locale },
 }: {
@@ -84,7 +75,7 @@ export default async function Page({
             slug: post.slug,
             title: post.metadata.title,
             summary: post.metadata.summary,
-            date: shortDate(post.metadata.publishedAt, locale),
+            date: formatShortDate(post.metadata.publishedAt, locale),
             status: !post.metadata.published
               ? { label: t("writing.draft"), tone: "draft" as const }
               : ageDays <= NEW_POST_DAYS
@@ -179,7 +170,7 @@ export default async function Page({
               src: photo.src,
               alt: photo.alt[locale as PostLocale],
               caption: photo.caption[locale as PostLocale],
-              date: shortDate(photo.date, locale),
+              date: formatShortDate(photo.date, locale),
               position: photo.position,
             }))}
           />

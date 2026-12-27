@@ -231,7 +231,7 @@
   },
   "blog": {
     "title": "Blog",
-    "intro": "Thoughts on software development, web performance, and the technologies I work with.",
+    "intro": "Notes on what I learn as an engineer, what we build at ShippersLab, and a few trips.",
     "draft": "Draft",
     "readingTime": "{minutes} min read",
     "updated": "Updated {date}",
