@@ -86,6 +86,8 @@ html {
   /* Unclipped decorative content (e.g. .tip's CSS-only tooltips) must never
      force a horizontal scrollbar on the page. */
   overflow-x: clip;
+  /* Reserve the scrollbar's space so expanding content never shifts the page sideways */
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   /* Lets block-size: 0 → auto interpolate (details expand/collapse) */
   interpolate-size: allow-keywords;

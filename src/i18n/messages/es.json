@@ -41,7 +41,6 @@
       }
     },
     "sections": {
-      "writing": "Escritos",
       "gallery": "Galería"
     },
     "writing": {
@@ -49,8 +48,10 @@
         "dev": "dev",
         "travel": "viajes"
       },
-      "new": "Nuevo",
-      "draft": "Borrador"
+      "new": "nuevo",
+      "draft": "borrador",
+      "root": "escritos",
+      "more": "ver más"
     },
     "bot": {
       "label": "Hablar con el bot de Juani",

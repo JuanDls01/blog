@@ -11,14 +11,46 @@ export function cue(name: SoundName) {
   play(name);
 }
 
+const HOVER_GAP_MS = 140;
+const INTERACTIVE = "a[href], button";
+
 /**
- * Wires every data-cuelume-* element on the page. Sound starts off and only
- * plays once the visitor turns it on from the footer toggle.
+ * Wires every data-cuelume-* element on the page, plus a soft tick when the
+ * mouse enters a link or button and a navigate cue when a link is clicked.
+ * Sound starts off and only plays once the visitor turns it on in the footer.
  */
 export function SoundBinder() {
   useEffect(() => {
     setEnabled(localStorage.getItem(STORAGE_KEY) === "on");
-    return bind();
+    const unbind = bind();
+
+    let lastHover = 0;
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const target = (e.target as Element | null)?.closest(INTERACTIVE);
+      if (!target) return;
+      // Ignore moves between children of the same control
+      const from = (e.relatedTarget as Element | null)?.closest(INTERACTIVE);
+      if (from === target) return;
+      const now = performance.now();
+      if (now - lastHover < HOVER_GAP_MS) return;
+      lastHover = now;
+      // Barely there: a keystroke tick at low volume, so sweeping the mouse never nags
+      play("type", { emphasis: "subtle", volume: 0.12 });
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest("a[href]");
+      if (link && !link.closest("[data-cuelume-navigate]")) play("navigate");
+    };
+
+    document.addEventListener("pointerover", onOver);
+    document.addEventListener("click", onClick);
+    return () => {
+      unbind();
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
   return null;
 }

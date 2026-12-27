@@ -8,7 +8,6 @@ import { getBlogPosts, type PostLocale } from "@/lib/posts";
 import { gallery } from "@/lib/gallery";
 import { Kicker } from "@/components/ui/kicker";
 import { PageTitle } from "@/components/ui/page-title";
-import { TextLink } from "@/components/ui/text-link";
 import { AsciiBanner } from "./components/ascii-banner";
 import { Experience, type Job } from "./components/experience";
 import { Writing, type WritingFolder } from "./components/writing";
@@ -41,10 +40,38 @@ const socials = [
 
 // Newest first; overlapping roles are fine (Coderhouse ran alongside GeoActio)
 const jobsMeta = [
-  { key: "shipperslab", company: "ShippersLab", start: "2026-09", end: null, logo: { src: "/home/logos/shipperslab.svg", bg: "#1c1c1b" } },
-  { key: "coderhouse", company: "Coderhouse", start: "2026-02", end: "2026-07", logo: { src: "/home/logos/coderhouse.svg", bg: "#ffffff" } },
-  { key: "geoactio", company: "GeoActio", start: "2025-07", end: null, logo: { initial: "G", bg: "#1d4f91" } },
-  { key: "crombie", company: "Crombie", start: "2022-11", end: "2025-07", logo: { initial: "C", bg: "#6b5bd6" } },
+  {
+    key: "shipperslab",
+    company: "ShippersLab",
+    url: "https://www.shipperslab.tech",
+    start: "2026-09",
+    end: null,
+    logo: { src: "/home/logos/shipperslab.svg", bg: "#fe5634", inset: "22%" },
+  },
+  {
+    key: "coderhouse",
+    company: "Coderhouse",
+    url: "https://www.coderhouse.com",
+    start: "2026-02",
+    end: "2026-07",
+    logo: { src: "/home/logos/coderhouse.png", bg: "#ffffff", inset: "14%" },
+  },
+  {
+    key: "geoactio",
+    company: "GeoActio",
+    url: "https://geoactio.com",
+    start: "2025-07",
+    end: null,
+    logo: { src: "/home/logos/geoactio.png", bg: "#ffffff", inset: "14%" },
+  },
+  {
+    key: "crombie",
+    company: "Crombie",
+    url: "https://crombie.dev",
+    start: "2022-11",
+    end: "2025-07",
+    logo: { src: "/home/logos/crombie.png", bg: "#ffffff", inset: "16%" },
+  },
 ] as const;
 
 const NEW_POST_DAYS = 45;
@@ -99,6 +126,7 @@ export default async function Page({
     return {
       key: job.key,
       company: job.company,
+      url: job.url,
       role: t(`jobs.${job.key}.role`),
       meta: t(`jobs.${job.key}.meta`),
       period: `${range} · ${duration}`,
@@ -121,10 +149,10 @@ export default async function Page({
             title: post.metadata.title,
             summary: post.metadata.summary,
             date: shortDate(post.metadata.publishedAt, locale),
-            badge: !post.metadata.published
-              ? t("writing.draft")
+            status: !post.metadata.published
+              ? { label: t("writing.draft"), tone: "draft" as const }
               : ageDays <= NEW_POST_DAYS
-                ? t("writing.new")
+                ? { label: t("writing.new"), tone: "new" as const }
                 : undefined,
           };
         }),
@@ -167,6 +195,7 @@ export default async function Page({
             <Experience
               headline={t.rich("headline", { b: (chunks) => <b>{chunks}</b> })}
               jobs={jobs}
+              moreLabel={t("seeFullExperience")}
             />
           </div>
         </div>
@@ -175,35 +204,31 @@ export default async function Page({
           {t.rich("bio", { strong: (chunks) => <strong>{chunks}</strong> })}
         </p>
 
-        <div className="reveal reveal-2 mt-3 -ml-2 flex flex-wrap items-center gap-x-1 text-[13px]">
+        <div className="reveal reveal-2 mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
           {socials.map(({ label, href, icon: Icon }) => (
             <a
               key={label}
               href={href}
               {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-muted transition-[color,background-color,scale] duration-150 hover:bg-surface hover:text-fg active:scale-[0.96]"
+              className="inline-flex items-center gap-1.5 text-muted transition-colors duration-150 hover:text-fg"
             >
-              <Icon size={14} strokeWidth={1.75} aria-hidden />
+              <Icon size={13} strokeWidth={1.75} aria-hidden />
               {label}
             </a>
           ))}
           <a
             href={cvHref}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-muted transition-[color,background-color,scale] duration-150 hover:bg-surface hover:text-fg active:scale-[0.96]"
+            className="inline-flex items-center gap-1.5 text-muted transition-colors duration-150 hover:text-fg"
           >
-            <Download size={14} strokeWidth={1.75} aria-hidden />
+            <Download size={13} strokeWidth={1.75} aria-hidden />
             {tNav("downloadCv")}
           </a>
-          <TextLink href="/work" variant="quiet" className="ml-2">
-            {t("seeFullExperience")}
-          </TextLink>
         </div>
       </section>
 
       {folders.length > 0 && (
-        <section className="reveal reveal-3 mt-14">
-          <Kicker className="mb-3">{t("sections.writing")}</Kicker>
-          <Writing folders={folders} />
+        <section aria-label={t("writing.root")} className="reveal reveal-3 mt-12">
+          <Writing rootName={t("writing.root")} moreLabel={t("writing.more")} folders={folders} />
         </section>
       )}
 

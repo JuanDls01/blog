@@ -41,7 +41,6 @@
       }
     },
     "sections": {
-      "writing": "Writing",
       "gallery": "Gallery"
     },
     "writing": {
@@ -49,8 +48,10 @@
         "dev": "dev",
         "travel": "travel"
       },
-      "new": "New",
-      "draft": "Draft"
+      "new": "new",
+      "draft": "draft",
+      "root": "writing",
+      "more": "see more"
     },
     "bot": {
       "label": "Talk to Juani's bot",
