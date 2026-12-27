@@ -119,15 +119,12 @@ const WorkPage = async ({
           </div>
         ))}
 
-        {/* No logo asset for CAGSA: a quiet monogram keeps the row in the same rhythm */}
         <div>
           <div className="mb-5 flex items-center gap-3 border-b border-line pb-4">
-            <span
-              aria-hidden
-              className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-line text-[13px] font-medium text-muted"
-            >
-              C
-            </span>
+            <CompanyLogo
+              logo={{ src: "/home/logos/cagsa.svg", bg: "#302783", inset: "12%" }}
+              className="size-9 rounded-[8px]"
+            />
             <div className="min-w-0 flex-1">
               <p className="text-[15px] font-medium text-fg">CAGSA</p>
               <p className="text-[13px] text-muted">
