@@ -12,7 +12,7 @@ export type GalleryPhoto = {
 type Localized = { es: string; en: string };
 
 /**
- * Photos for the home contact sheet (up to 12), newest first. The section
+ * Photos for the home film strip (up to 12), newest first. The section
  * stays hidden while this list is empty.
  */
 export const gallery: GalleryPhoto[] = [

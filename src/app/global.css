@@ -226,6 +226,19 @@ input[type="email"] {
   }
 }
 
+/* Gallery film strip: the track holds the photos twice, so sliding it by
+   half its width loops seamlessly. Hovering or focusing a photo pauses it. */
+.film-track {
+  animation: film-scroll var(--film-duration, 60s) linear infinite;
+}
+.film-strip:hover .film-track,
+.film-strip:focus-within .film-track {
+  animation-play-state: paused;
+}
+@keyframes film-scroll {
+  to { translate: -50% 0; }
+}
+
 /* Spotlight rows: radial highlight following the cursor (set via --mx/--my) */
 @media (hover: hover) and (pointer: fine) {
   .spotlight:hover {
@@ -302,6 +315,16 @@ input[type="email"] {
   .ripple,
   .bot-bob {
     animation: none;
+  }
+  /* Without motion the strip becomes a plain horizontal scroller */
+  .film-track {
+    animation: none;
+  }
+  .film-strip {
+    overflow-x: auto;
+  }
+  .film-copy {
+    display: none;
   }
   .shine {
     animation: none;
