@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cue } from "@/components/sound/sound";
+import { CompanyLogo as Logo } from "@/components/ui/company-logo";
 
 export type Job = {
   key: string;
@@ -17,26 +18,6 @@ export type Job = {
   period: string;
   logo: { src: string; bg: string; inset: string };
 };
-
-/** Square company mark: the image sits on its brand background with an inset. */
-function Logo({ logo, className }: { logo: Job["logo"]; className: string }) {
-  return (
-    <span
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] ${className}`}
-      style={{ backgroundColor: logo.bg }}
-    >
-      {/* Sized against the mark itself: a % padding would resolve against the parent's width */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={logo.src}
-        alt=""
-        className="object-contain"
-        style={{ width: `calc(100% - 2 * ${logo.inset})`, height: `calc(100% - 2 * ${logo.inset})` }}
-        draggable={false}
-      />
-    </span>
-  );
-}
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 

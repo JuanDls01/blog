@@ -1,5 +1,4 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { SoundToggle } from "@/components/sound/sound";
 import { LocalTime } from "./local-time";
 
 export default async function Footer() {
@@ -11,7 +10,6 @@ export default async function Footer() {
       <span>
         {t.rich("time", { time: () => <LocalTime locale={locale} /> })}
       </span>
-      <SoundToggle onLabel={t("soundOn")} offLabel={t("soundOff")} />
     </footer>
   );
 }

@@ -77,10 +77,18 @@
     "title": "Experiencia",
     "intro": "Participé en proyectos de ingeniería de software, soluciones de IA, mentoría y liderazgo de equipos. Este es un resumen de mi trayectoria profesional.",
     "sections": {
-      "education": "Educación",
-      "previousExperience": "Experiencia anterior"
+      "education": "Educación"
     },
     "positions": {
+      "shipperslabFde": {
+        "role": "Forward Deployed Engineer | Co-founder",
+        "highlights": [
+          "Hacemos software a medida para pymes y comercios: sistemas de gestión, integraciones, bots de WhatsApp y sitios web.",
+          "Trabajo entre ingeniería y producto, y hablo directo con cada cliente para definir qué hay que construir.",
+          "EventOps: sistema de gestión con el que las productoras de eventos organizan su agenda, su personal y sus finanzas.",
+          "Tuturnero: turnos online para negocios chicos. El dueño define días y horarios y comparte el link por Instagram, WhatsApp o con un QR en el mostrador."
+        ]
+      },
       "geoactioFrontend": {
         "role": "FullStack Engineer",
         "highlights": [
@@ -145,7 +153,8 @@
         "degree": "Full Stack Web Developer",
         "note": "Programa intensivo full-time: JavaScript, React, Node.js, SQL."
       }
-    }
+    },
+    "internship": "Pasantía"
   },
   "cv": {
     "role": "Ingeniero de Software",
@@ -161,6 +170,15 @@
     },
     "profileSummary": "Convierto problemas complejos en software simple y escalable. La ingeniería industrial me dejó un método: descomponer, entender las restricciones y resolver con lo mínimo necesario. Trabajar en productos y dominios distintos me enseñó que la mejor herramienta suele ser la que pide el contexto, no la que uno ya maneja.",
     "experience": {
+      "shipperslab": {
+        "role": "Forward Deployed Engineer | Co-founder",
+        "bullets": [
+          "Hacemos software a medida para pymes y comercios: sistemas de gestión, integraciones, bots de WhatsApp y sitios web.",
+          "Trabajo entre ingeniería y producto, y hablo directo con cada cliente para definir qué hay que construir.",
+          "EventOps: sistema de gestión con el que las productoras de eventos organizan su agenda, su personal y sus finanzas.",
+          "Tuturnero: turnos online para negocios chicos. El dueño define días y horarios y comparte el link por Instagram, WhatsApp o con un QR en el mostrador."
+        ]
+      },
       "geoactio": {
         "role": "FullStack Engineer",
         "bullets": [
@@ -231,8 +249,6 @@
     "backHome": "Volver al inicio"
   },
   "footer": {
-    "time": "<time></time> en Buenos Aires",
-    "soundOn": "Con sonido",
-    "soundOff": "Sin sonido"
+    "time": "<time></time> en Buenos Aires"
   }
 }

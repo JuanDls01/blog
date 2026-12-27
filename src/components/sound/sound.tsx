@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { useEffect } from "react";
 import { bind, play, setEnabled, setVolume, unlock, type SoundName } from "cuelume";
-import { Tooltip } from "@/components/ui/tooltip";
 
-const STORAGE_KEY = "sound";
-
-/** Plays a cue if the visitor turned sound on; a no-op otherwise. */
+/** Plays a subtle cue. Silent until the first interaction unlocks audio. */
 export function cue(name: SoundName) {
   play(name, { emphasis: "subtle" });
 }
@@ -18,13 +14,18 @@ const INTERACTIVE = "a[href], button";
 /**
  * Wires every data-cuelume-* element on the page, plus a soft tick when the
  * mouse enters a link or button and a navigate cue when a link is clicked.
- * Sound starts off and only plays once the visitor turns it on in the footer.
+ * Sound is always on; browsers only allow audio after the first click or key,
+ * so that first gesture unlocks it.
  */
 export function SoundBinder() {
   useEffect(() => {
     setVolume(0.12);
-    setEnabled(localStorage.getItem(STORAGE_KEY) === "on");
+    setEnabled(true);
     const unbind = bind();
+
+    const unlockOnce = () => void unlock();
+    window.addEventListener("pointerdown", unlockOnce, { once: true });
+    window.addEventListener("keydown", unlockOnce, { once: true });
 
     let lastHover = 0;
     const onOver = (e: PointerEvent) => {
@@ -50,46 +51,11 @@ export function SoundBinder() {
     document.addEventListener("click", onClick);
     return () => {
       unbind();
+      window.removeEventListener("pointerdown", unlockOnce);
+      window.removeEventListener("keydown", unlockOnce);
       document.removeEventListener("pointerover", onOver);
       document.removeEventListener("click", onClick);
     };
   }, []);
   return null;
-}
-
-export function SoundToggle({ onLabel, offLabel }: { onLabel: string; offLabel: string }) {
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    setOn(localStorage.getItem(STORAGE_KEY) === "on");
-  }, []);
-
-  const toggle = async () => {
-    const next = !on;
-    setOn(next);
-    localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
-    setEnabled(next);
-    if (next) {
-      await unlock();
-      play("toggle", { emphasis: "subtle" });
-    }
-  };
-
-  const Icon = on ? Volume2 : VolumeX;
-
-  return (
-    <Tooltip content={on ? offLabel : onLabel}>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-pressed={on}
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-[color,border-color,scale] duration-150 active:scale-[0.96] ${
-          on ? "border-peach/50 text-peach" : "border-line text-muted hover:text-fg"
-        }`}
-      >
-        <Icon size={13} strokeWidth={1.75} aria-hidden />
-        {on ? onLabel : offLabel}
-      </button>
-    </Tooltip>
-  );
 }
