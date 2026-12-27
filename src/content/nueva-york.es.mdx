@@ -1,11 +1,167 @@
 ---
-title: "Nueva York [TÍTULO]"
+title: "Nueva York en nueve días (y un itinerario que cambió todos los días)"
 publishedAt: "2026-12-27"
-summary: "[RESUMEN: una o dos líneas sobre el viaje. Se muestra en la card de la home y en el listado del blog.]"
-published: false
+summary: "Un viaje en familia a Nueva York en diciembre, contado día por día, y la web que armé para no perdernos: un itinerario vivo que se fue reescribiendo sobre la marcha."
+published: true
 category: travel
+image: "/blog/nueva-york/brooklyn-bridge.jpg"
+tags: ["viajes", "nueva-york"]
 ---
 
-{/* Borrador. Sigue oculto en producción hasta que pongas published: true. */}
+Del 5 al 13 de diciembre estuve en Nueva York con mi familia. Éramos cinco adultos, parábamos en Brooklyn y teníamos una restricción fija: dos de nosotros tenían un congreso el viernes y el sábado. Todo lo que no podía faltar tenía que entrar antes.
 
-[Acá va el post. Para sumar fotos, mirá el post de referencia "Cómo usar imágenes en un post".]
+Este post es mitad diario de viaje y mitad nota de ingeniero, porque para organizarnos terminé haciendo lo que hago siempre: armar una herramienta.
+
+<Image
+  src="/blog/nueva-york/brooklyn-bridge.jpg"
+  width={1066}
+  height={1600}
+  alt="La pasarela de madera del Brooklyn Bridge con cielo despejado y gente caminando hacia la torre de piedra"
+/>
+
+## El itinerario como producto
+
+Arrancamos con lo de siempre: una lista de lugares en un chat. A los dos días era imposible saber qué se había hecho, qué se había pasado para otro día y en qué línea de subte había que subirse. Así que lo pasé a una web chica en Next.js y Tailwind, con todo el contenido en un único archivo de datos.
+
+Cada día tiene sus paradas, y cada parada un estado:
+
+- **done**: ya se hizo.
+- **partial**: se hizo una parte y queda algo pendiente.
+- **pending**: no se llegó y la nota dice a qué día se pasa.
+- **confirmed / tentative**: para las reservas y las ideas sin cerrar.
+
+Con eso la web arma sola una lista de pendientes: junta lo que quedó en `pending` o en `partial` con algo por hacer y lo muestra en los días libres del final. Cada tramo tiene su link a Google Maps (solo ese tramo, no el día entero), con las estaciones y las líneas de subte más cercanas. Las descripciones de los lugares salen de Wikipedia con un script, y los checks de comida y compras se guardan en el navegador de cada uno.
+
+Lo más interesante fue el historial. Los commits de esa semana cuentan el viaje mejor que cualquier foto: *"close Monday and Tuesday"*, *"move Central Park to Wednesday and neighborhoods to Thursday"*, *"move Natural History museum to Friday or Saturday"*. El plan no se cumplió nunca tal cual. Lo que sí funcionó fue tener un lugar donde reacomodarlo cada noche en cinco minutos y que todos vieran la misma versión.
+
+<Callout type="tip">
+Si viajás en grupo, el mejor feature no es el mapa ni el clima: es poder marcar qué no se hizo y que eso no se pierda.
+</Callout>
+
+## Sábado y domingo: llegada, Midtown y el West Side
+
+El primer día fue de aterrizar con calma: Grand Central, el Chrysler desde la vereda, el Winter Village de Bryant Park y un pedazo de la Quinta Avenida y de Times Square. La biblioteca y Joe's Pizza quedaron para después (spoiler: la biblioteca no entró nunca).
+
+El domingo fue de compras en Atlantic Terminal y después Manhattan: Chelsea Market, Meatpacking, la High Line hacia el norte y Hudson Yards. Llegamos al Vessel ya de noche, con las luces de Navidad prendidas. Little Island, en cambio, quedó pendiente dos veces y nunca la vimos.
+
+<Image
+  src="/blog/nueva-york/vessel.jpg"
+  width={1200}
+  height={1600}
+  alt="El Vessel de Hudson Yards de noche, iluminado en cobre, con árboles con luces navideñas y gente alrededor"
+/>
+
+## Lunes: SUMMIT y el árbol
+
+El único mirador pago que hicimos fue SUMMIT One Vanderbilt, con entrada a las 14:30. Fue una buena decisión: subimos con sol y nos quedamos hasta el atardecer, con el Chrysler abajo y el Empire State de frente. De ahí bajamos por la Quinta, pasamos por St. Patrick's y terminamos en el árbol del Rockefeller Center, ya encendido.
+
+<div className="grid grid-cols-2 gap-3">
+  <Image
+    src="/blog/nueva-york/summit-chrysler.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="Vista desde SUMMIT One Vanderbilt: la corona del Chrysler Building y el East River a lo lejos"
+  />
+  <Image
+    src="/blog/nueva-york/rockefeller.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="El árbol de Navidad del Rockefeller Center iluminado frente al edificio, de noche"
+  />
+</div>
+
+## Martes: Brooklyn y Lower Manhattan
+
+El día más largo en pasos. Brooklyn Heights, Brooklyn Bridge Park, Jane's Carousel, Pebble Beach y la foto clásica del Manhattan Bridge desde Washington Street. Subimos al Brooklyn Bridge, aunque no lo cruzamos entero.
+
+Después Wall Street, el Charging Bull, el 9/11 Memorial, el Oculus y Century 21. Y fuera del plan, Los Tacos No.1, que tenía que ser el domingo en Chelsea Market y terminó siendo acá. El ferry a Staten Island no entró ese día y pasó a la lista.
+
+<div className="grid grid-cols-2 gap-3">
+  <Image
+    src="/blog/nueva-york/brooklyn-bridge-selfie.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="Selfie sobre el Brooklyn Bridge con la torre de piedra y los cables detrás"
+  />
+  <Image
+    src="/blog/nueva-york/manhattan-bridge.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="El Manhattan Bridge enmarcado entre los edificios de ladrillo de Washington Street, en DUMBO"
+  />
+</div>
+
+<Image
+  src="/blog/nueva-york/los-tacos.jpg"
+  width={1600}
+  height={1200}
+  alt="La fila en el mostrador de Los Tacos No.1, con el cartel rojo y blanco del local"
+/>
+
+## Miércoles: Central Park
+
+El plan original era recorrer barrios, pero había sol y lo cambiamos por Central Park. Hubo cookie de Levain, Strawberry Fields con el mosaico de *Imagine* y bastante parque. El museo de Historia Natural, que estaba en el plan de ese día, se pasó al viernes.
+
+<div className="grid grid-cols-2 gap-3">
+  <Image
+    src="/blog/nueva-york/imagine.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="El mosaico Imagine en Strawberry Fields, Central Park, rodeado de bancos y árboles"
+  />
+  <Image
+    src="/blog/nueva-york/ardilla.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="Una ardilla gris comiendo en el pasto de Central Park, entre hojas secas"
+  />
+</div>
+
+## Jueves: barrios, hamburguesas y básquet
+
+Chinatown, Little Italy, Nolita y SoHo, con la lista de compras en la mano (todas las marcas grandes están sobre Broadway, entre Broome y Houston). Almorzamos en Hamburger America, la hamburguesería de George Motz.
+
+A la noche, otra vez fuera del plan: fuimos a ver a los Brooklyn Nets al Barclays Center, a unas cuadras de donde parábamos.
+
+<div className="grid grid-cols-2 gap-3">
+  <Image
+    src="/blog/nueva-york/hamburger-america.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="Una smash burger doble con queso de Hamburger America, sostenida sobre la mesa"
+  />
+  <Image
+    src="/blog/nueva-york/nets.jpg"
+    width={1200}
+    height={1600}
+    className="my-0"
+    alt="El estadio Barclays Center desde la tribuna alta, con los jugadores de los Nets calentando en la cancha"
+  />
+</div>
+
+## Viernes y sábado: el congreso y la lista de pendientes
+
+Mientras dos estaban en el congreso, el resto vació la lista. El viernes: museo de Historia Natural a la mañana, la Estatua de la Libertad desde el Staten Island Ferry (gratis, y con la mejor vista del skyline desde el agua), Macy's por dentro y cena en 7th Street Burger, la otra hamburguesa que había quedado pendiente.
+
+El sábado volvimos a DUMBO, que el martes habíamos visto de pasada, cruzamos a Flatiron y cerramos con Times Square de noche, que también venía arrastrándose desde el primer día.
+
+<Image
+  src="/blog/nueva-york/times-square-noche.jpg"
+  width={1200}
+  height={1600}
+  alt="Times Square de noche, con las pantallas encendidas, los rascacielos y la multitud en la calle"
+/>
+
+## Lo que me llevo
+
+- **El plan es un borrador.** El clima, el cansancio y las ganas lo reescriben todos los días. Conviene diseñar para eso: estados, pendientes y días libres al final para absorber lo que se corre.
+- **Un solo mirador, un solo museo.** Elegir uno de cada uno y hacerlo bien rindió más que intentar meter todo.
+- **Lo fuera del plan fue lo mejor.** Los tacos, el partido de los Nets y el ferry adelantado no estaban donde terminaron pasando.
+- **Lo que no hicimos:** la biblioteca, Little Island, Dyker Heights y el partido de hockey en el Madison Square Garden. Quedan para la próxima.
