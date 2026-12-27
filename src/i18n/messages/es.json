@@ -16,32 +16,51 @@
     "role": "Ingeniero de Software",
     "bio": "Convierto problemas complejos en software simple y escalable con <strong>Next.js</strong>, <strong>NestJS</strong> y <strong>AWS</strong>. Mi formación en ingeniería industrial define cómo trabajo: descompongo el problema y entrego la solución más simple que funciona.",
     "availableStatus": "Disponible para trabajar",
-    "nowLabel": "Ahora",
-    "present": "Actualidad",
-    "now": "FullStack en <geoactio>GeoActio</geoactio>, construyendo <estacionar>EstacionAR</estacionar> de noche.",
-    "sections": {
-      "experience": "Experiencia",
-      "beyond": "Más allá del código",
-      "contact": "Contacto"
+    "headline": "Co-founder en <b>ShippersLab</b> · FullStack en <b>GeoActio</b>",
+    "present": "hoy",
+    "duration": {
+      "years": "{count, plural, one {# año} other {# años}}",
+      "months": "{count, plural, one {# mes} other {# meses}}"
     },
-    "experience": {
+    "jobs": {
+      "shipperslab": {
+        "role": "Forward Deployed Engineer | Co-founder",
+        "meta": "Part-time · Buenos Aires"
+      },
+      "coderhouse": {
+        "role": "Sr. FullStack Developer",
+        "meta": ""
+      },
       "geoactio": {
         "role": "FullStack Engineer",
-        "summary": "Venta de boletos de transporte público para España. Theming multi-marca y flujos de compra end-to-end con Next.js."
+        "meta": "Buenos Aires"
       },
-      "crombieAiLead": {
-        "role": "AI Lead Engineer",
-        "summary": "Lideré el Centro de Excelencia diseñando agentes y workflows de IA. Vercel AI SDK, AWS Bedrock, Langchain."
+      "crombie": {
+        "role": "FullStack Software Engineer",
+        "meta": "Full-time · Santa Fe"
       }
     },
-    "beyond": {
-      "body": "Cuando no estoy programando, entreno. Este año me propuse correr la Media Maratón de Buenos Aires, así que mis semanas se reparten entre el gimnasio y salidas de running cada vez más largas.",
-      "stats": "{recentKm} km en las últimas 4 semanas · {recentRuns, plural, one {# corrida} other {# corridas}} · {ytdKm} km en el año",
-      "longestRun": "Corrida más larga: {km} km — {pct}% del camino a los 21K",
-      "perWeek": "km / semana"
+    "sections": {
+      "writing": "Escritos",
+      "gallery": "Galería"
     },
-    "contactIntro": "¿Te interesa trabajar juntos, o solo querés hablar de frontend e IA?",
-    "getInTouch": "Escribime",
+    "writing": {
+      "folders": {
+        "dev": "dev",
+        "travel": "viajes"
+      },
+      "new": "Nuevo",
+      "draft": "Borrador"
+    },
+    "bot": {
+      "label": "Hablar con el bot de Juani",
+      "lines": [
+        "Hola. Soy la versión ASCII de Juani.",
+        "Ahora está armando ShippersLab.",
+        "Recién volvió de Nueva York. El post está en camino.",
+        "¿Querés hablar con el de verdad? Su mail está en los links de arriba."
+      ]
+    },
     "seeFullExperience": "Ver experiencia completa"
   },
   "work": {
@@ -207,5 +226,10 @@
     "title": "404 — Página no encontrada",
     "description": "La página que buscás no existe.",
     "backHome": "Volver al inicio"
+  },
+  "footer": {
+    "time": "<time></time> en Buenos Aires",
+    "soundOn": "Con sonido",
+    "soundOff": "Sin sonido"
   }
 }

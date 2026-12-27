@@ -24,6 +24,8 @@ const frontmatterSchema = z.object({
   published: z.boolean().default(false),
   image: z.string().optional(),
   tags: z.array(z.string()).default([]),
+  /** Folder the post is listed under on the home page */
+  category: z.enum(["dev", "travel"]).default("dev"),
 });
 
 export type PostMetadata = z.infer<typeof frontmatterSchema>;

@@ -17,6 +17,9 @@
   --surface: rgba(0, 0, 0, 0.035);
   --surface-hover: rgba(0, 0, 0, 0.06);
   --accent: #1a1a19;
+  /* Colours sampled from the clouds banner, darkened for contrast on paper */
+  --peach: #b4561f;
+  --sky: #2f7286;
   --nav-bg: rgba(253, 253, 252, 0.7);
   --spot: rgba(0, 0, 0, 0.045);
   --shimmer: rgba(255, 255, 255, 0.9);
@@ -44,6 +47,8 @@
   --surface: rgba(255, 255, 255, 0.045);
   --surface-hover: rgba(255, 255, 255, 0.08);
   --accent: #ededea;
+  --peach: #f3c9a0;
+  --sky: #a9cfd8;
   --nav-bg: rgba(17, 17, 16, 0.7);
   --spot: rgba(255, 255, 255, 0.06);
   --shimmer: rgba(255, 255, 255, 0.7);
@@ -63,10 +68,12 @@
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-accent: var(--accent);
+  --color-peach: var(--peach);
+  --color-sky: var(--sky);
   --color-nav: var(--nav-bg);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
 
   /* Strong easings (emil-style) */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -202,6 +209,21 @@ input[type="email"] {
   35%, 100% { background-position: -35% 0; }
 }
 
+/* Corner bot: gentle idle float */
+.bot-bob {
+  animation: bot-bob 4s ease-in-out infinite;
+}
+@keyframes bot-bob {
+  50% { translate: 0 -4px; }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+
 /* Spotlight rows: radial highlight following the cursor (set via --mx/--my) */
 @media (hover: hover) and (pointer: fine) {
   .spotlight:hover {
@@ -275,7 +297,8 @@ input[type="email"] {
   .aurora::after {
     animation: none;
   }
-  .ripple {
+  .ripple,
+  .bot-bob {
     animation: none;
   }
   .shine {
