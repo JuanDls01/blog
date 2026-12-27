@@ -14,7 +14,7 @@ import { PageTitle } from "@/components/ui/page-title";
 import { AsciiBanner } from "./components/ascii-banner";
 import { Experience, type Job } from "./components/experience";
 import { Writing, type WritingFolder } from "./components/writing";
-import { Polaroids } from "./components/polaroids";
+import { ContactSheet } from "./components/contact-sheet";
 import { LocaleSwitch } from "@/components/navigation/locale-switch";
 import avatar from "../../../public/home/avatar.webp";
 
@@ -174,9 +174,14 @@ export default async function Page({
       {gallery.length > 0 && (
         <section className="reveal reveal-4 mt-14">
           <Kicker className="mb-4">{t("sections.gallery")}</Kicker>
-          <div className="sm:-mx-10">
-            <Polaroids photos={gallery} locale={locale as PostLocale} />
-          </div>
+          <ContactSheet
+            photos={gallery.slice(0, 8).map((photo) => ({
+              src: photo.src,
+              alt: photo.alt[locale as PostLocale],
+              caption: photo.caption[locale as PostLocale],
+              date: shortDate(photo.date, locale),
+            }))}
+          />
         </section>
       )}
     </>

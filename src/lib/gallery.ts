@@ -3,12 +3,14 @@ export type GalleryPhoto = {
   src: string;
   alt: Localized;
   caption: Localized;
+  /** When it was taken, YYYY-MM-DD */
+  date: string;
 };
 
 type Localized = { es: string; en: string };
 
 /**
- * Photos for the home polaroid board (up to 8). The section stays hidden
+ * Photos for the home contact sheet (up to 8). The section stays hidden
  * while this list is empty.
  */
 export const gallery: GalleryPhoto[] = [
@@ -19,6 +21,7 @@ export const gallery: GalleryPhoto[] = [
       en: "The Manhattan Bridge framed by the brick buildings of Washington Street in DUMBO",
     },
     caption: { es: "DUMBO", en: "DUMBO" },
+    date: "2026-12-12",
   },
   {
     src: "/gallery/nyc-summit.jpg",
@@ -27,6 +30,7 @@ export const gallery: GalleryPhoto[] = [
       en: "Two people smiling at the SUMMIT One Vanderbilt observatory with the Empire State Building behind",
     },
     caption: { es: "SUMMIT", en: "SUMMIT" },
+    date: "2026-12-07",
   },
   {
     src: "/gallery/nyc-times-square.jpg",
@@ -35,6 +39,7 @@ export const gallery: GalleryPhoto[] = [
       en: "Juani standing in Times Square among giant billboards",
     },
     caption: { es: "Times Square", en: "Times Square" },
+    date: "2026-12-09",
   },
   {
     src: "/gallery/nyc-rockefeller.jpg",
@@ -43,6 +48,7 @@ export const gallery: GalleryPhoto[] = [
       en: "The Rockefeller Center Christmas tree lit up at night",
     },
     caption: { es: "Rockefeller", en: "Rockefeller" },
+    date: "2026-12-07",
   },
   {
     src: "/gallery/puma-hq.jpg",
@@ -50,7 +56,8 @@ export const gallery: GalleryPhoto[] = [
       es: "Frente al logo de PUMA en sus oficinas centrales de Herzogenaurach, Alemania",
       en: "In front of the PUMA logo at its headquarters in Herzogenaurach, Germany",
     },
-    caption: { es: "PUMA HQ, 2024", en: "PUMA HQ, 2024" },
+    caption: { es: "PUMA HQ", en: "PUMA HQ" },
+    date: "2024-11-21",
   },
   {
     src: "/gallery/nyc-vessel.jpg",
@@ -59,6 +66,7 @@ export const gallery: GalleryPhoto[] = [
       en: "The Vessel at Hudson Yards at night, surrounded by holiday lights",
     },
     caption: { es: "Hudson Yards", en: "Hudson Yards" },
+    date: "2026-12-06",
   },
   {
     src: "/gallery/nyc-hamburger-america.jpg",
@@ -67,6 +75,7 @@ export const gallery: GalleryPhoto[] = [
       en: "A double cheese smash burger from Hamburger America",
     },
     caption: { es: "Smash burger", en: "Smash burger" },
+    date: "2026-12-10",
   },
   {
     src: "/gallery/nyc-nets.jpg",
@@ -75,5 +84,6 @@ export const gallery: GalleryPhoto[] = [
       en: "Barclays Center from the stands, with the Brooklyn Nets warming up on court",
     },
     caption: { es: "Brooklyn Nets", en: "Brooklyn Nets" },
+    date: "2026-12-10",
   },
 ];

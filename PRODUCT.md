@@ -22,7 +22,7 @@ An industrial-engineering-trained software engineer who builds complex, scalable
 
 - Content is authored as MDX/Markdown files in `src/content/`, bilingual by filename convention (`.en.mdx`, `.es.mdx`).
 - Experience, bio, and UI strings are sourced from `src/i18n/messages/{en,es}.json`, not hardcoded in components.
-- Home photos for the polaroid board live in `src/lib/gallery.ts` (files under `public/gallery/`); the section hides while the list is empty.
+- Home photos for the contact sheet live in `src/lib/gallery.ts` (files under `public/gallery/`); the section hides while the list is empty.
 - Posts carry a `category` (`dev` or `travel`) that sorts them into the home's folders.
 - Deployed on Vercel at juanidls.dev; uses Vercel Analytics/Speed Insights, dynamic OG image generation, sitemap/robots/JSON-LD for SEO.
 
