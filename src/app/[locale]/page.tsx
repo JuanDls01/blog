@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Download, Github, Linkedin, Mail, X } from "lucide-react";
+import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { FaXTwitter } from "react-icons/fa6";
+import { Tooltip } from "@/components/ui/tooltip";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
 import { canonicalUrl, languageAlternates } from "@/lib/site";
 import { getBlogPosts, type PostLocale } from "@/lib/posts";
 import { gallery } from "@/lib/gallery";
+import { orderedExperience, experiencePeriod } from "@/lib/experience";
 import { Kicker } from "@/components/ui/kicker";
 import { PageTitle } from "@/components/ui/page-title";
 import { AsciiBanner } from "./components/ascii-banner";
@@ -32,66 +35,13 @@ export function generateMetadata({
 }
 
 const socials = [
-  { label: "X", href: "https://x.com/JuanDls01", icon: X },
   { label: "GitHub", href: "https://github.com/JuanDls01/", icon: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/juanidlsdev/", icon: Linkedin },
   { label: "Email", href: "mailto:juanignaciodelossantos01@gmail.com", icon: Mail },
+  { label: "X", href: "https://x.com/JuanDls01", icon: FaXTwitter },
 ];
 
-// Newest first; overlapping roles are fine (Coderhouse ran alongside GeoActio)
-const jobsMeta = [
-  {
-    key: "shipperslab",
-    company: "ShippersLab",
-    url: "https://www.shipperslab.tech",
-    start: "2026-09",
-    end: null,
-    logo: { src: "/home/logos/shipperslab.svg", bg: "#fe5634", inset: "22%" },
-  },
-  {
-    key: "coderhouse",
-    company: "Coderhouse",
-    url: "https://www.coderhouse.com",
-    start: "2026-02",
-    end: "2026-07",
-    logo: { src: "/home/logos/coderhouse.png", bg: "#ffffff", inset: "14%" },
-  },
-  {
-    key: "geoactio",
-    company: "GeoActio",
-    url: "https://geoactio.com",
-    start: "2025-07",
-    end: null,
-    logo: { src: "/home/logos/geoactio.png", bg: "#ffffff", inset: "14%" },
-  },
-  {
-    key: "crombie",
-    company: "Crombie",
-    url: "https://crombie.dev",
-    start: "2022-11",
-    end: "2025-07",
-    logo: { src: "/home/logos/crombie.png", bg: "#ffffff", inset: "16%" },
-  },
-] as const;
-
 const NEW_POST_DAYS = 45;
-
-function monthLabel(ym: string, locale: string) {
-  const [y, m] = ym.split("-").map(Number);
-  const month = new Date(y, m - 1, 1)
-    .toLocaleDateString(locale === "es" ? "es-AR" : "en-US", { month: "short" })
-    .replace(".", "")
-    .replace(/^sept$/, "sep");
-  return `${month} ${y}`;
-}
-
-/** Inclusive month count, LinkedIn-style: Feb–Jul is 6 months. */
-function monthsBetween(start: string, end: string | null) {
-  const [sy, sm] = start.split("-").map(Number);
-  const now = new Date();
-  const [ey, em] = end ? end.split("-").map(Number) : [now.getFullYear(), now.getMonth() + 1];
-  return (ey - sy) * 12 + (em - sm) + 1;
-}
 
 function shortDate(date: string, locale: string) {
   const d = new Date(`${date}T00:00:00`);
@@ -112,27 +62,12 @@ export default async function Page({
   const tNav = await getTranslations({ locale, namespace: "nav" });
   const cvHref = getPathname({ href: "/cv/download", locale });
 
-  const jobs: Job[] = jobsMeta.map((job) => {
-    const total = monthsBetween(job.start, job.end);
-    const years = Math.floor(total / 12);
-    const months = total % 12;
-    const duration = [
-      years > 0 && t("duration.years", { count: years }),
-      months > 0 && t("duration.months", { count: months }),
-    ]
-      .filter(Boolean)
-      .join(" ");
-    const range = `${monthLabel(job.start, locale)} — ${job.end ? monthLabel(job.end, locale) : t("present")}`;
-    return {
-      key: job.key,
-      company: job.company,
-      url: job.url,
-      role: t(`jobs.${job.key}.role`),
-      meta: t(`jobs.${job.key}.meta`),
-      period: `${range} · ${duration}`,
-      logo: job.logo,
-    };
-  });
+  const jobs: Job[] = orderedExperience().map((job) => ({
+    ...job,
+    role: t(`jobs.${job.key}.role`),
+    summary: t(`jobs.${job.key}.summary`),
+    period: experiencePeriod(job, locale, t("present")),
+  }));
 
   const posts = getBlogPosts(locale as PostLocale);
   const now = Date.now();
@@ -193,7 +128,7 @@ export default async function Page({
           </div>
           <div className="mt-1">
             <Experience
-              headline={t.rich("headline", { b: (chunks) => <b>{chunks}</b> })}
+              connector={t("headlineConnector")}
               jobs={jobs}
               moreLabel={t("seeFullExperience")}
             />
@@ -206,23 +141,26 @@ export default async function Page({
 
         <div className="reveal reveal-2 mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
           {socials.map(({ label, href, icon: Icon }) => (
+            <Tooltip key={label} content={label}>
+              <a
+                href={href}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="inline-flex items-center gap-1.5 text-muted transition-colors duration-150 hover:text-fg"
+              >
+                <Icon size={13} strokeWidth={1.75} aria-hidden />
+                {label}
+              </a>
+            </Tooltip>
+          ))}
+          <Tooltip content={tNav("downloadCvTooltip")}>
             <a
-              key={label}
-              href={href}
-              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              href={cvHref}
               className="inline-flex items-center gap-1.5 text-muted transition-colors duration-150 hover:text-fg"
             >
-              <Icon size={13} strokeWidth={1.75} aria-hidden />
-              {label}
+              <Download size={13} strokeWidth={1.75} aria-hidden />
+              {tNav("downloadCv")}
             </a>
-          ))}
-          <a
-            href={cvHref}
-            className="inline-flex items-center gap-1.5 text-muted transition-colors duration-150 hover:text-fg"
-          >
-            <Download size={13} strokeWidth={1.75} aria-hidden />
-            {tNav("downloadCv")}
-          </a>
+          </Tooltip>
         </div>
       </section>
 

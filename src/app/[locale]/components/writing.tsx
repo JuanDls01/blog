@@ -104,7 +104,7 @@ function Node({
         onTransitionEnd={(e) => {
           if (e.target === e.currentTarget) setSettled(true);
         }}
-        className="grid motion-reduce:!transition-none"
+        className="grid grid-cols-[minmax(0,1fr)] motion-reduce:!transition-none"
         style={{
           gridTemplateRows: open ? "1fr" : "0fr",
           transition: `grid-template-rows ${open ? 360 : 260}ms ${EASE}`,

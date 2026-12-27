@@ -10,7 +10,8 @@
     "work": "Experiencia",
     "blog": "Blog",
     "skipToContent": "Saltar al contenido",
-    "downloadCv": "Descargar CV"
+    "downloadCv": "CV",
+    "downloadCvTooltip": "Descargar PDF"
   },
   "home": {
     "role": "Ingeniero de Software",
@@ -25,19 +26,23 @@
     "jobs": {
       "shipperslab": {
         "role": "Forward Deployed Engineer | Co-founder",
-        "meta": "Part-time · Buenos Aires"
+        "meta": "Part-time · Buenos Aires",
+        "summary": "Co-founder"
       },
       "coderhouse": {
         "role": "Sr. FullStack Developer",
-        "meta": ""
+        "meta": "",
+        "summary": "Sr. FullStack Developer"
       },
       "geoactio": {
         "role": "FullStack Engineer",
-        "meta": "Buenos Aires"
+        "meta": "Buenos Aires",
+        "summary": "FullStack"
       },
       "crombie": {
         "role": "FullStack Software Engineer",
-        "meta": "Full-time · Santa Fe"
+        "meta": "Full-time · Santa Fe",
+        "summary": "FullStack Software Engineer"
       }
     },
     "sections": {
@@ -62,23 +67,17 @@
         "¿Querés hablar con el de verdad? Su mail está en los links de arriba."
       ]
     },
-    "seeFullExperience": "Ver experiencia completa"
+    "seeFullExperience": "Ver experiencia completa",
+    "headlineConnector": "en"
   },
   "work": {
     "title": "Experiencia",
     "intro": "Participé en proyectos de ingeniería de software, soluciones de IA, mentoría y liderazgo de equipos. Este es un resumen de mi trayectoria profesional.",
     "sections": {
-      "education": "Educación"
+      "education": "Educación",
+      "previousExperience": "Experiencia anterior"
     },
     "positions": {
-      "estacionarFounder": {
-        "role": "Founder & Engineer",
-        "highlights": [
-          "Desarrollo estacionar.me, una plataforma de reserva de estacionamientos para Argentina: los conductores descubren y reservan lugares, los operadores gestionan sus playas.",
-          "A cargo del producto completo: una app de conductores en Expo (React Native), un dashboard de operadores en Next.js y una API con Hono + tRPC.",
-          "PostgreSQL con PostGIS y Drizzle ORM, desplegado en AWS (Lambda, RDS, S3, CloudFront) con SST."
-        ]
-      },
       "geoactioFrontend": {
         "role": "FullStack Engineer",
         "highlights": [

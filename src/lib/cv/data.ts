@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { orderedExperience, experiencePeriod } from "@/lib/experience";
 
 export const identity = {
   firstName: "Juan Ignacio",
@@ -33,11 +34,6 @@ export const educationMeta = [
 
 export const languagesMeta = [{ key: "spanish" }, { key: "english" }] as const;
 
-export const experienceMeta = [
-  { key: "geoactio", company: "GeoActio", start: "Jul 2025", end: null },
-  { key: "crombie", company: "Crombie", start: "Nov 2022", end: "Jul 2025" },
-] as const;
-
 export const projectsMeta = [
   { key: "eventops", tags: ["Next.js", "Drizzle", "Postgres", "AWS"] },
   { key: "actioticket", tags: ["Next.js", "TypeScript", "MUI"] },
@@ -48,6 +44,7 @@ export const projectsMeta = [
 export async function getCvContent(locale: string) {
   const t = await getTranslations({ locale, namespace: "cv" });
   const tWork = await getTranslations({ locale, namespace: "work" });
+  const tHome = await getTranslations({ locale, namespace: "home" });
 
   return {
     role: t("role"),
@@ -61,11 +58,13 @@ export async function getCvContent(locale: string) {
       contact: t("sections.contact"),
     },
     profileSummary: t("profileSummary"),
-    experience: experienceMeta.map((job) => ({
+    experience: orderedExperience().map((job) => ({
       ...job,
-      period: `${job.start} — ${job.end ?? t("present")}`,
-      role: t(`experience.${job.key}.role`),
-      bullets: t.raw(`experience.${job.key}.bullets`) as string[],
+      period: experiencePeriod(job, locale, t("present")),
+      role: tHome(`jobs.${job.key}.role`),
+      bullets: job.key === "geoactio" || job.key === "crombie"
+        ? t.raw(`experience.${job.key}.bullets`) as string[]
+        : [],
     })),
     projects: projectsMeta.map((project) => ({
       ...project,

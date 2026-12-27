@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
-import { bind, play, setEnabled, unlock, type SoundName } from "cuelume";
+import { bind, play, setEnabled, setVolume, unlock, type SoundName } from "cuelume";
+import { Tooltip } from "@/components/ui/tooltip";
 
 const STORAGE_KEY = "sound";
 
 /** Plays a cue if the visitor turned sound on; a no-op otherwise. */
 export function cue(name: SoundName) {
-  play(name);
+  play(name, { emphasis: "subtle" });
 }
 
-const HOVER_GAP_MS = 140;
+const HOVER_GAP_MS = 240;
 const INTERACTIVE = "a[href], button";
 
 /**
@@ -21,6 +22,7 @@ const INTERACTIVE = "a[href], button";
  */
 export function SoundBinder() {
   useEffect(() => {
+    setVolume(0.12);
     setEnabled(localStorage.getItem(STORAGE_KEY) === "on");
     const unbind = bind();
 
@@ -36,12 +38,12 @@ export function SoundBinder() {
       if (now - lastHover < HOVER_GAP_MS) return;
       lastHover = now;
       // Barely there: a keystroke tick at low volume, so sweeping the mouse never nags
-      play("type", { emphasis: "subtle", volume: 0.12 });
+      play("type", { emphasis: "subtle", volume: 0.5 });
     };
 
     const onClick = (e: MouseEvent) => {
       const link = (e.target as Element | null)?.closest("a[href]");
-      if (link && !link.closest("[data-cuelume-navigate]")) play("navigate");
+      if (link && !link.closest("[data-cuelume-navigate]")) play("navigate", { emphasis: "subtle" });
     };
 
     document.addEventListener("pointerover", onOver);
@@ -69,23 +71,25 @@ export function SoundToggle({ onLabel, offLabel }: { onLabel: string; offLabel: 
     setEnabled(next);
     if (next) {
       await unlock();
-      play("toggle");
+      play("toggle", { emphasis: "subtle" });
     }
   };
 
   const Icon = on ? Volume2 : VolumeX;
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-pressed={on}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-[color,border-color,scale] duration-150 active:scale-[0.96] ${
-        on ? "border-peach/50 text-peach" : "border-line text-faint hover:text-fg"
-      }`}
-    >
-      <Icon size={13} strokeWidth={1.75} aria-hidden />
-      {on ? onLabel : offLabel}
-    </button>
+    <Tooltip content={on ? offLabel : onLabel}>
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={on}
+        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-[color,border-color,scale] duration-150 active:scale-[0.96] ${
+          on ? "border-peach/50 text-peach" : "border-line text-muted hover:text-fg"
+        }`}
+      >
+        <Icon size={13} strokeWidth={1.75} aria-hidden />
+        {on ? onLabel : offLabel}
+      </button>
+    </Tooltip>
   );
 }

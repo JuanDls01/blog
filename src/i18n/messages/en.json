@@ -10,7 +10,8 @@
     "work": "Work",
     "blog": "Blog",
     "skipToContent": "Skip to content",
-    "downloadCv": "Download CV"
+    "downloadCv": "CV",
+    "downloadCvTooltip": "Download PDF"
   },
   "home": {
     "role": "Software Engineer",
@@ -25,19 +26,23 @@
     "jobs": {
       "shipperslab": {
         "role": "Forward Deployed Engineer | Co-founder",
-        "meta": "Part-time · Buenos Aires"
+        "meta": "Part-time · Buenos Aires",
+        "summary": "Co-founder"
       },
       "coderhouse": {
         "role": "Sr. FullStack Developer",
-        "meta": ""
+        "meta": "",
+        "summary": "Sr. FullStack Developer"
       },
       "geoactio": {
         "role": "FullStack Engineer",
-        "meta": "Buenos Aires"
+        "meta": "Buenos Aires",
+        "summary": "FullStack"
       },
       "crombie": {
         "role": "FullStack Software Engineer",
-        "meta": "Full-time · Santa Fe"
+        "meta": "Full-time · Santa Fe",
+        "summary": "FullStack Software Engineer"
       }
     },
     "sections": {
@@ -62,23 +67,17 @@
         "Want the real one? His email is in the links up top."
       ]
     },
-    "seeFullExperience": "See full experience"
+    "seeFullExperience": "See full experience",
+    "headlineConnector": "at"
   },
   "work": {
     "title": "Work",
     "intro": "I've contributed to projects spanning software engineering, AI solutions, mentoring and team leadership. This is an overview of my professional journey.",
     "sections": {
-      "education": "Education"
+      "education": "Education",
+      "previousExperience": "Previous experience"
     },
     "positions": {
-      "estacionarFounder": {
-        "role": "Founder & Engineer",
-        "highlights": [
-          "Building estacionar.me, a parking reservation platform for Argentina: drivers discover and book parking spots, operators manage their garages.",
-          "Owning the full product: an Expo (React Native) driver app, a Next.js operator dashboard and a Hono + tRPC API.",
-          "PostgreSQL with PostGIS and Drizzle ORM, deployed to AWS (Lambda, RDS, S3, CloudFront) with SST."
-        ]
-      },
       "geoactioFrontend": {
         "role": "FullStack Engineer",
         "highlights": [

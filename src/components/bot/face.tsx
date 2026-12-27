@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cue } from "@/components/sound/sound";
 
 const BUBBLE_MS = 6000;
@@ -13,8 +13,7 @@ const GHOST =
  */
 export function BotFace({ lines, label }: { lines: string[]; label: string }) {
   const ref = useRef<HTMLButtonElement>(null);
-  // useId returns ":r1:"; colons are unsafe inside url(#…) references
-  const gradientId = `ghost${useId().replace(/:/g, "")}`;
+  const [footerVisible, setFooterVisible] = useState(false);
   const [look, setLook] = useState({ x: 0, y: 0 });
   const [blink, setBlink] = useState(false);
   const [line, setLine] = useState<number | null>(null);
@@ -52,6 +51,14 @@ export function BotFace({ lines, label }: { lines: string[]; label: string }) {
   }, []);
 
   useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (line === null) return;
     const hide = setTimeout(() => setLine(null), BUBBLE_MS);
     return () => clearTimeout(hide);
@@ -63,7 +70,7 @@ export function BotFace({ lines, label }: { lines: string[]; label: string }) {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+    <div className={`fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2 ${footerVisible ? "max-sm:hidden" : ""}`}>
       <div aria-live="polite" className="max-w-[240px]">
         {line !== null && (
           <p
@@ -79,29 +86,10 @@ export function BotFace({ lines, label }: { lines: string[]; label: string }) {
         type="button"
         onClick={speak}
         aria-label={label}
-        className="bot-bob size-16 transition-[scale] duration-200 ease-out-strong hover:scale-105 active:scale-95"
+        className="bot-bob size-11 sm:size-16 motion-reduce:hover:scale-100 motion-reduce:active:scale-100 transition-[scale] duration-200 ease-out-strong hover:scale-105 active:scale-95"
       >
-        <svg viewBox="0 0 64 64" className="size-full drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)]" aria-hidden>
-          <defs>
-            {/* Layered like the banner's sky: warm peach, a cool sky glow from below, a soft light from above */}
-            <linearGradient id={`${gradientId}-base`} x1="0.2" y1="0" x2="0.8" y2="1">
-              <stop offset="0%" stopColor="#fbe0c4" />
-              <stop offset="100%" stopColor="#f2b78e" />
-            </linearGradient>
-            <radialGradient id={`${gradientId}-sky`} cx="0.85" cy="1" r="0.8">
-              <stop offset="0%" stopColor="#9ccad6" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#9ccad6" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id={`${gradientId}-light`} cx="0.32" cy="0.16" r="0.5">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <path fill={`url(#${gradientId}-base)`} d={GHOST} />
-          <path fill={`url(#${gradientId}-sky)`} d={GHOST} />
-          <path fill={`url(#${gradientId}-light)`} d={GHOST} />
-          <ellipse cx="19" cy="40" rx="3.6" ry="2.2" fill="#f08a7e" opacity="0.45" />
-          <ellipse cx="45" cy="40" rx="3.6" ry="2.2" fill="#f08a7e" opacity="0.45" />
+        <svg viewBox="0 0 64 64" className="size-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)]" aria-hidden>
+          <path fill="#F4D8C2" d={GHOST} />
           <g style={{ transform: `translate(${look.x}px, ${look.y}px)`, transition: "transform 150ms ease-out" }}>
             <rect
               x="22.5"

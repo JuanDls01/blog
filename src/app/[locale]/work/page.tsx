@@ -1,48 +1,15 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { canonicalUrl, languageAlternates } from "@/lib/site";
+import { orderedExperience, experiencePeriod } from "@/lib/experience";
 import { Kicker } from "@/components/ui/kicker";
 import { MetaText } from "@/components/ui/meta-text";
 import { PageTitle } from "@/components/ui/page-title";
 
-type PositionMeta = {
-  key: string;
+const positionsByJob: Record<string, string[]> = {
+  geoactio: ["geoactioFrontend"],
+  crombie: ["crombieAiLead", "crombiePuma", "crombieInstructor", "crombieSsrFullstack", "crombieJrFullstack"],
 };
-
-type JobMeta = {
-  company: string;
-  period: string;
-  positions: PositionMeta[];
-};
-
-const jobsMeta: JobMeta[] = [
-  {
-    company: "EstacionAR",
-    period: "2026 — Now",
-    positions: [{ key: "estacionarFounder" }],
-  },
-  {
-    company: "GeoActio",
-    period: "Jul 2025 — Now",
-    positions: [{ key: "geoactioFrontend" }],
-  },
-  {
-    company: "Crombie",
-    period: "Nov 2022 — Jul 2025",
-    positions: [
-      { key: "crombieAiLead" },
-      { key: "crombiePuma" },
-      { key: "crombieInstructor" },
-      { key: "crombieSsrFullstack" },
-      { key: "crombieJrFullstack" },
-    ],
-  },
-  {
-    company: "CAGSA",
-    period: "Jan 2021 — Jan 2022",
-    positions: [{ key: "cagsaIntern" }],
-  },
-];
 
 const educationMeta = [
   {
@@ -77,6 +44,7 @@ const WorkPage = async ({
 }) => {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "work" });
+  const tHome = await getTranslations({ locale, namespace: "home" });
 
   return (
     <section className="reveal">
@@ -84,21 +52,24 @@ const WorkPage = async ({
       <p className="text-muted mt-3">{t("intro")}</p>
 
       <div className="mt-10 flex flex-col gap-10">
-        {jobsMeta.map((job) => (
+        {orderedExperience().map((job) => (
           <div key={job.company}>
             <div className="flex items-baseline justify-between gap-4 pb-4 mb-4 border-b border-line">
               <Kicker>{job.company}</Kicker>
-              <MetaText nowrap>{job.period}</MetaText>
+              <MetaText nowrap>{experiencePeriod(job, locale, tHome("present"))}</MetaText>
             </div>
             <ul className="flex flex-col gap-6">
-              {job.positions.map((position) => (
-                <li key={position.key}>
-                  <p className="text-[14.5px] font-medium">
-                    {t(`positions.${position.key}.role`)}
-                  </p>
+              <li>
+                <p className="text-[14.5px] font-medium">{tHome(`jobs.${job.key}.role`)}</p>
+              </li>
+              {(positionsByJob[job.key] ?? []).map((position) => (
+                <li key={position}>
+                  {position !== "geoactioFrontend" && (
+                    <p className="text-[14.5px] font-medium">{t(`positions.${position}.role`)}</p>
+                  )}
                   <ul className="mt-2 flex flex-col gap-1.5">
                     {(
-                      t.raw(`positions.${position.key}.highlights`) as string[]
+                      t.raw(`positions.${position}.highlights`) as string[]
                     ).map((highlight) => (
                       <li
                         key={highlight}
@@ -108,6 +79,33 @@ const WorkPage = async ({
                       </li>
                     ))}
                   </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {[
+          {
+            key: "cagsaIntern",
+            title: "CAGSA",
+            section: t("sections.previousExperience"),
+            period: experiencePeriod({ start: "2021-01", end: "2022-01" }, locale, tHome("present")),
+          },
+        ].map((item) => (
+          <div key={item.key}>
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+              <Kicker>{item.section} · {item.title}</Kicker>
+              {item.period && <MetaText nowrap>{item.period}</MetaText>}
+            </div>
+            <p className="text-[14.5px] font-medium">{t(`positions.${item.key}.role`)}</p>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {(t.raw(`positions.${item.key}.highlights`) as string[]).map((highlight) => (
+                <li
+                  key={highlight}
+                  className="relative pl-4 text-[13.5px] text-muted before:absolute before:left-0 before:text-faint before:content-['—']"
+                >
+                  {highlight}
                 </li>
               ))}
             </ul>
