@@ -244,9 +244,9 @@
     "morePosts": "More posts"
   },
   "notFound": {
-    "title": "404 — Page not found",
-    "description": "The page you are looking for does not exist.",
-    "backHome": "Back to home"
+    "title": "Page not found",
+    "description": "This address does not exist, or it moved. This is what you can open:",
+    "missing": "not found"
   },
   "footer": {
     "time": "<time></time> in Buenos Aires"

@@ -244,9 +244,9 @@
     "morePosts": "Más entradas"
   },
   "notFound": {
-    "title": "404 — Página no encontrada",
-    "description": "La página que buscás no existe.",
-    "backHome": "Volver al inicio"
+    "title": "Página no encontrada",
+    "description": "Esta dirección no existe o cambió de lugar. Esto es lo que podés abrir:",
+    "missing": "no existe"
   },
   "footer": {
     "time": "<time></time> en Buenos Aires"

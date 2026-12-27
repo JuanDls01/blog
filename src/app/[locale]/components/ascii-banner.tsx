@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 const RAMP = " .:-+x08S#";
 const CELL_W = 7;
@@ -38,12 +39,41 @@ function loadSample(src: string): Promise<Sample> {
   });
 }
 
+/** Coverage (0-1) of `text` over the character grid, centred in the banner. */
+function textMask(text: string, cols: number, rows: number): Float32Array | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = cols;
+  canvas.height = rows;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  // Draw in CSS pixels, squashed to one pixel per character cell
+  ctx.scale(1 / CELL_W, 1 / CELL_H);
+  ctx.font = `700 ${rows * CELL_H * 0.85}px ${getComputedStyle(document.body).fontFamily}`;
+  ctx.textAlign = "center";
+  // One and a half cells between letters, or they merge at this resolution
+  // (TypeScript 5.3's DOM types don't include letterSpacing yet)
+  Object.assign(ctx, { letterSpacing: `${CELL_W * 1.5}px` });
+  const { actualBoundingBoxAscent: ascent, actualBoundingBoxDescent: descent } = ctx.measureText(text);
+  ctx.fillText(text, (cols * CELL_W) / 2, (rows * CELL_H + ascent - descent) / 2);
+  const { data } = ctx.getImageData(0, 0, cols, rows);
+  return Float32Array.from({ length: cols * rows }, (_, i) => data[i * 4 + 3] / 255);
+}
+
 /**
  * Animated ASCII rendering of a still photo: the sample drifts sideways
  * (mirrored at the edges so it never seams), a slow wave shifts density,
- * and characters thicken around the pointer.
+ * and characters thicken around the pointer. With `text`, the letters stand
+ * out as dense characters while the photo recedes behind them.
  */
-export function AsciiBanner({ src }: { src: string }) {
+export function AsciiBanner({
+  src,
+  text,
+  className,
+}: {
+  src: string;
+  text?: string;
+  className?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -52,6 +82,7 @@ export function AsciiBanner({ src }: { src: string }) {
     if (!canvas || !ctx) return;
 
     let sample: Sample | null = null;
+    let mask: Float32Array | null = null;
     let raf = 0;
     let last = 0;
     let visible = true;
@@ -69,6 +100,9 @@ export function AsciiBanner({ src }: { src: string }) {
       const rect = canvas.getBoundingClientRect();
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
+      const cols = Math.ceil(canvas.width / (CELL_W * dpr));
+      const rows = Math.ceil(canvas.height / (CELL_H * dpr));
+      mask = text && cols && rows ? textMask(text, cols, rows) : null;
     };
 
     const draw = (t: number) => {
@@ -103,6 +137,8 @@ export function AsciiBanner({ src }: { src: string }) {
           l += 0.12 * Math.sin(k * 0.21 + t * 1.3) * Math.cos(r * 0.4 - t * 0.9);
           const dist = Math.hypot(k - mx, (r - my) * 1.6);
           if (dist < 9) l += ((9 - dist) / 9) * 0.35;
+          const m = mask ? mask[r * cols + k] : 0;
+          if (mask) l = l * 0.35 * (1 - m) + (0.75 + l * 0.25) * m;
           l = Math.max(0, Math.min(0.999, l));
 
           const char = RAMP[Math.floor(l * RAMP.length)];
@@ -112,8 +148,11 @@ export function AsciiBanner({ src }: { src: string }) {
           const G = px[i * 4 + 1];
           const B = px[i * 4 + 2];
           const mean = (R + G + B) / 3;
-          const sat = (v: number) =>
-            Math.max(0, Math.min(255, Math.round(mean + (v - mean) * satBoost)));
+          // Letters are lifted towards white so they read against the photo
+          const sat = (v: number) => {
+            const c = Math.max(0, Math.min(255, mean + (v - mean) * satBoost));
+            return Math.round(c + (255 - c) * 0.55 * m);
+          };
           ctx.fillStyle = `rgba(${sat(R)},${sat(G)},${sat(B)},${(0.5 + l * 0.5).toFixed(2)})`;
           ctx.fillText(char, k * cw, r * ch);
         }
@@ -145,6 +184,8 @@ export function AsciiBanner({ src }: { src: string }) {
 
     readBackground();
     resize();
+    // The mask is drawn with the page font, which may still be loading
+    if (text) document.fonts.ready.then(onResize);
     loadSample(src)
       .then((s) => {
         sample = s;
@@ -171,12 +212,15 @@ export function AsciiBanner({ src }: { src: string }) {
       document.removeEventListener("visibilitychange", start);
       motion.removeEventListener("change", start);
     };
-  }, [src]);
+  }, [src, text]);
 
   return (
     <div
       aria-hidden
-      className="relative left-1/2 w-screen -translate-x-1/2 h-40 sm:h-52 [mask-image:linear-gradient(#000_55%,transparent)]"
+      className={cn(
+        "relative left-1/2 w-screen -translate-x-1/2 h-40 sm:h-52 [mask-image:linear-gradient(#000_55%,transparent)]",
+        className,
+      )}
     >
       <canvas ref={canvasRef} className="block size-full" />
     </div>

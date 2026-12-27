@@ -32,7 +32,7 @@ function fileName(slug: string) {
  * child, `└─`, so the line ends where the list ends. The vertical runs through
  * the parent icon's centre (7.5px); rows are 32px, so the elbow sits at 16px.
  */
-function Branch({ last, children }: { last: boolean; children: React.ReactNode }) {
+export function Branch({ last, children }: { last: boolean; children: React.ReactNode }) {
   return (
     <li className="relative pl-[22px]">
       <span aria-hidden className={`absolute left-[7px] top-0 w-px bg-line ${last ? "h-4" : "h-full"}`} />
