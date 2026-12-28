@@ -236,7 +236,7 @@
     "readingTime": "{minutes} min read",
     "updated": "Updated {date}",
     "fallbackNotice": "This post is not translated to English yet — showing the original version.",
-    "fallbackBadge": "{locale} only",
+    "fallbackLanguage": "{locale, select, es {in Spanish} other {in English}}",
     "allEntries": "All entries",
     "onThisPage": "On this page",
     "previous": "Previous",
