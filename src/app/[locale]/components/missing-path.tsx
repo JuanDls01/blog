@@ -32,7 +32,7 @@ export function MissingPath() {
         <span className="lowercase">{t("home")}</span>
       </Link>
       <ul>
-        {(["work", "blog"] as const).map((key) => (
+        {(["work", "blog", "setup"] as const).map((key) => (
           <Branch key={key} last={false}>
             <Link
               href={`/${key}`}

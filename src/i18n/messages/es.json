@@ -9,6 +9,7 @@
     "home": "Inicio",
     "work": "Experiencia",
     "blog": "Blog",
+    "setup": "Setup",
     "skipToContent": "Saltar al contenido",
     "downloadCv": "CV",
     "downloadCvTooltip": "Descargar PDF"
@@ -242,6 +243,25 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "morePosts": "Más entradas"
+  },
+  "setup": {
+    "title": "Setup",
+    "intro": "Las cosas con las que trabajo todos los días.",
+    "hint": "Elegí una para ver qué es.",
+    "figure": "Dibujo isométrico de mi escritorio",
+    "link": "Ver producto",
+    "newTab": "(se abre en otra pestaña)",
+    "parts": {
+      "desk": "Escritorio",
+      "arm": "Brazo",
+      "monitor": "Monitor",
+      "camera": "Cámara",
+      "computer": "Computadora",
+      "pad": "Pad",
+      "keyboard": "Teclado",
+      "mouse": "Mouse",
+      "earbuds": "Auriculares"
+    }
   },
   "notFound": {
     "title": "Página no encontrada",

@@ -191,6 +191,9 @@ The list-row pattern used for blog posts and adjacent-post links: a radial highl
 ### Pixel-Art Hero Banner (signature asset)
 A single full-width pixel-art image (1200:352 aspect ratio, `image-rendering: pixelated`, 12px radius) that swaps entirely between light (forest, daytime) and dark (the same forest, night, with a dino) themes. This is the system's one licensed decorative/expressive element — deliberately singular. Do not add a second illustrated or gradient element elsewhere; the banner's rarity is what makes it read as intentional rather than a template default.
 
+### Setup Figure (`/setup`)
+An isometric SVG of the real desk, drawn to scale in `setup/components/scene.tsx`. It is the one illustration that uses natural material colours (maple, white steel, silver); the UI around it stays grayscale. Picking an item dims the rest of the desk instead of adding an accent colour, and its details open in a hairline-bordered card with no shadow.
+
 ### Code Blocks
 Fenced code blocks (Shiki, `github-dark` theme) stay a fixed dark background (`#0d1117`) in both light and dark mode, with a hairline border and 8px radius. This is the system's one deliberate exception to the achromatic/theme-adaptive rule — syntax-highlighted code needs a stable, high-contrast surface, and a second dark-mode-only background would fight the highlighter's own palette. Inline code instead uses the regular `surface` wash, staying theme-adaptive.
 

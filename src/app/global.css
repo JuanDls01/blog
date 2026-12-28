@@ -242,6 +242,30 @@ input[type="email"] {
   to { translate: -50% 0; }
 }
 
+/* Setup figure: picking an item dims the rest of the desk */
+.setup-figure [data-part] {
+  transition: filter 220ms var(--ease-out-strong);
+}
+.setup-figure[data-focused] [data-part]:not([data-active]) {
+  filter: brightness(0.5) saturate(0.7);
+}
+.setup-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+}
+.setup-edge {
+  fill: none;
+  stroke: transparent;
+}
+.setup-figure g:focus-visible {
+  outline: none;
+}
+.setup-figure g:focus-visible .setup-edge {
+  stroke: var(--fg);
+  stroke-width: 0.5;
+}
+
 /* Spotlight rows: radial highlight following the cursor (set via --mx/--my) */
 @media (hover: hover) and (pointer: fine) {
   .spotlight:hover {
