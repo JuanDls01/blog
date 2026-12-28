@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { SetupKey } from "@/lib/setup";
-import { path } from "./isometric";
 import { parts, VIEW, type Part } from "./scene";
 
 export type FigureItem = { kind: string; name: string; spec?: string; url?: string };
@@ -103,12 +102,14 @@ export function SetupFigure({
             onKeyDown={(e) => {
               if (e.key !== "Enter" && e.key !== " ") return;
               e.preventDefault();
-              cardRef.current?.querySelector("a")?.focus();
+              if (active === part.key) cardRef.current?.querySelector("a")?.focus();
+              else show(part.key);
             }}
           >
-            {part.key !== "desk" && part.hulls.map((hull) => <path key={path(hull)} d={path(hull)} className="setup-hit" />)}
+            {/* Behind the art, so only the outer half of the focus outline shows */}
+            <path d={part.silhouette} className="setup-edge" />
             {part.art}
-            {part.hulls.length === 1 && part.hulls.map((hull) => <path key={path(hull)} d={path(hull)} className="setup-edge" />)}
+            <path d={part.silhouette} className="setup-shade" />
           </g>
         ))}
       </svg>
@@ -118,12 +119,15 @@ export function SetupFigure({
           <div
             key={active}
             ref={cardRef}
+            // Takes the focus of a press on the card; otherwise it would land on
+            // <main>, and leaving the figure closes the card before the click
+            tabIndex={-1}
             onPointerEnter={() => clearTimeout(timer.current)}
             onPointerLeave={(e) => {
               if (e.pointerType === "mouse") show(null, CLOSE_DELAY);
             }}
             style={cardPosition(activePart.card) as React.CSSProperties}
-            className="z-10 sm:absolute sm:left-[var(--x)] sm:top-[var(--y)] sm:w-60 sm:translate-y-[var(--ty)]"
+            className="z-10 outline-none sm:absolute sm:left-[var(--x)] sm:top-[var(--y)] sm:w-60 sm:translate-y-[var(--ty)]"
           >
             <div className="animate-[bubble-in_180ms_var(--ease-out-strong)] rounded-lg border border-line bg-bg px-3.5 py-3 motion-reduce:animate-none">
               <p className="font-mono text-[12px] lowercase text-muted">{item.kind}</p>

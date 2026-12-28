@@ -4,7 +4,10 @@ import {
   Bar,
   Box,
   Dome,
+  barHull,
   boxHull,
+  convexHull,
+  domeHull,
   flat,
   mix,
   onFrontPlane,
@@ -19,8 +22,8 @@ import {
 export type Part = {
   key: SetupKey;
   art: React.ReactNode;
-  /** Silhouettes: hit area and highlight */
-  hulls: Point[][];
+  /** Path around the whole part: hit area, focus outline and dimming */
+  silhouette: string;
   /** Where the card opens, in scene coordinates */
   card: { at: Point; side: "top" | "right" | "bottom" | "left" };
 };
@@ -45,8 +48,8 @@ const CAMERA: BoxShape = { x: [64.5, 76.5], y: [12, 16.4], z: [Z + 47, Z + 51.4]
 const MINI: BoxShape = { x: [104, 116.7], y: [4, 16.7], z: [Z + 0.4, Z + 5.2], r: 3 };
 const PAD: BoxShape = { x: [28, 108], y: [17.5, 57.5], z: [Z, Z + 0.4], r: 2.5 };
 const KEYBOARD: BoxShape = { x: [50, 79.6], y: [29, 42.2], z: [Z + 0.4, Z + 1.7], r: 1.5 };
-const MOUSE: BoxShape = { x: [87, 94.4], y: [30, 41.5], z: [Z + 0.4, Z + 4.4], r: 3.6 };
-const PODS: BoxShape = { x: [9, 15.4], y: [38, 42.8], z: [Z, Z + 2.3], r: 2.3 };
+const MOUSE = { x: [87, 94.4], y: [30, 41.5], z: [Z + 0.4, Z + 4.4], r: 3.6, inset: 2.9 } satisfies BoxShape & { inset: number };
+const PODS = { x: [9, 15.4], y: [38, 42.8], z: [Z, Z + 2.3], r: 2.3, inset: 1.3 } satisfies BoxShape & { inset: number };
 
 /* ---------- Desk ---------- */
 
@@ -62,15 +65,12 @@ const grain = Array.from({ length: 22 }, (_, i) => {
 const shadow = (shape: BoxShape, dx: number, dy: number, grow = 0) =>
   flat([shape.x[0] + dx - grow, shape.x[1] + dx + grow], [shape.y[0] + dy - grow, shape.y[1] + dy + grow], Z, shape.r);
 
-function Leg({ x }: { x: number }) {
-  return (
-    <>
-      <Box x={[x - 3.2, x + 3.2]} y={[3, 57]} z={[0.8, 3.4]} r={1.4} material={WHITE_STEEL} />
-      <Box x={[x - 3.4, x + 3.4]} y={[26, 33]} z={[3.4, 31]} r={0.7} material={WHITE_STEEL} />
-      <Box x={[x - 2.6, x + 2.6]} y={[26.8, 32.2]} z={[31, Z - 2.5]} r={0.5} material={WHITE_STEEL} />
-    </>
-  );
-}
+const leg = (x: number): BoxShape[] => [
+  { x: [x - 3.2, x + 3.2], y: [3, 57], z: [0.8, 3.4], r: 1.4 },
+  { x: [x - 3.4, x + 3.4], y: [26, 33], z: [3.4, 31], r: 0.7 },
+  { x: [x - 2.6, x + 2.6], y: [26.8, 32.2], z: [31, Z - 2.5], r: 0.5 },
+];
+const frame: BoxShape[] = [...leg(16), { x: [19, 101], y: [27, 32], z: [Z - 7.5, Z - 2.5] }, ...leg(104)];
 
 const desk = (
   <>
@@ -89,9 +89,9 @@ const desk = (
         <path d={flat(TOP.x, TOP.y, Z, TOP.r)} />
       </clipPath>
     </defs>
-    <Leg x={16} />
-    <Box x={[19, 101]} y={[27, 32]} z={[Z - 7.5, Z - 2.5]} material={WHITE_STEEL} />
-    <Leg x={104} />
+    {frame.map((shape, i) => (
+      <Box key={i} {...shape} material={WHITE_STEEL} />
+    ))}
     <Box {...TOP} material={MAPLE} topFill="url(#setup-maple)" />
     <g clipPath="url(#setup-top)">
       <g stroke="#7d5c38" strokeWidth={0.3} fill="none">
@@ -137,7 +137,7 @@ const capsule = (from: Point, to: Point, width: number): Point[] => {
       const a = angle + start + (i * Math.PI) / 8;
       return [center[0] + (Math.cos(a) * width) / 2, center[1] + (Math.sin(a) * width) / 2];
     });
-  return [...cap(from, Math.PI / 2), ...cap(to, -Math.PI / 2)];
+  return convexHull([...cap(from, Math.PI / 2), ...cap(to, -Math.PI / 2)]);
 };
 
 const arm = (
@@ -213,9 +213,11 @@ const camera = (
 
 /* ---------- Mac mini ---------- */
 
+const foot: BoxShape = { x: [106, 114.7], y: [6, 14.7], z: [Z, Z + 0.4], r: 2.4 };
+
 const computer = (
   <>
-    <Box x={[106, 114.7]} y={[6, 14.7]} z={[Z, Z + 0.4]} r={2.4} material={BLACK} />
+    <Box {...foot} material={BLACK} />
     <Box {...MINI} material={SILVER} />
     <g transform={onTopPlane(110.35, 10.35, MINI.z[1])} color="#8d8d89">
       <FaApple x={-2.4} y={-2.4} size={4.8} />
@@ -292,7 +294,7 @@ const keyboard = (
 
 const mouse = (
   <>
-    <Dome {...MOUSE} inset={2.9} material={{ top: "#51514e", front: "#333331", side: "#171716" }} />
+    <Dome {...MOUSE} material={{ top: "#51514e", front: "#333331", side: "#171716" }} />
     <path
       d={path([project(90.7, 32.9, MOUSE.z[1]), project(90.7, 35.6, MOUSE.z[1])], false)}
       stroke="#1a1a19"
@@ -316,7 +318,7 @@ const mouse = (
 
 const earbuds = (
   <>
-    <Dome {...PODS} inset={1.3} material={{ ...PORCELAIN, side: "#aaaaa6" }} />
+    <Dome {...PODS} material={{ ...PORCELAIN, side: "#aaaaa6" }} />
     <path
       d={path([project(PODS.x[0] + 1.6, PODS.y[1] - 0.1, Z + 1.25), project(PODS.x[1] - 1.8, PODS.y[1] - 0.1, Z + 1.25)], false)}
       stroke={mix("#aaaaa6", "#000000", 0.25)}
@@ -326,10 +328,22 @@ const earbuds = (
   </>
 );
 
-const above = (shape: BoxShape): Point => {
-  const hull = boxHull(shape);
+/** One path for several hulls; they share a winding, so overlaps stay filled. */
+const outline = (...hulls: Point[][]) => hulls.map((hull) => path(hull)).join("");
+
+/**
+ * Middle of a hull's upper edge. The card rests right on it, so the pointer
+ * goes from the part to its card without crossing a neighbour.
+ */
+const above = (hull: Point[]): Point => {
   const xs = hull.map((p) => p[0]);
-  return [(Math.min(...xs) + Math.max(...xs)) / 2, Math.min(...hull.map((p) => p[1])) - 2.5];
+  const x = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const crossings = hull.flatMap((a, i) => {
+    const b = hull[(i + 1) % hull.length];
+    if (a[0] === b[0] || x < Math.min(a[0], b[0]) || x > Math.max(a[0], b[0])) return [];
+    return [a[1] + ((x - a[0]) / (b[0] - a[0])) * (b[1] - a[1])];
+  });
+  return [x, Math.min(...crossings)];
 };
 
 /** Painted in this order, back to front. */
@@ -337,21 +351,40 @@ export const parts: Part[] = [
   {
     key: "desk",
     art: desk,
-    hulls: [boxHull(TOP)],
-    // Touches the front edge, so the pointer reaches it without leaving the desk
+    silhouette: outline(...frame.map(boxHull), boxHull(TOP)),
     card: { at: project(52, 60, Z - 2), side: "bottom" },
   },
   {
     key: "arm",
     art: arm,
-    hulls: [boxHull(base), boxHull(pole), capsule(joint, elbow, 4.4), capsule(elbow, head, 5)],
-    card: { at: [elbow[0] - 4, elbow[1] - 4], side: "left" },
+    silhouette: outline(boxHull(base), boxHull(pole), capsule(joint, elbow, 4.4), capsule(elbow, head, 5)),
+    card: { at: [elbow[0] - 2.5, elbow[1] - 4], side: "left" },
   },
-  { key: "monitor", art: monitor, hulls: [boxHull(SCREEN)], card: { at: [project(98, 14, 0)[0], -80], side: "right" } },
-  { key: "camera", art: camera, hulls: [boxHull(CAMERA)], card: { at: above(CAMERA), side: "top" } },
-  { key: "computer", art: computer, hulls: [boxHull(MINI)], card: { at: above(MINI), side: "top" } },
-  { key: "pad", art: pad, hulls: [boxHull(PAD)], card: { at: above(PAD), side: "top" } },
-  { key: "earbuds", art: earbuds, hulls: [boxHull(PODS)], card: { at: above(PODS), side: "top" } },
-  { key: "keyboard", art: keyboard, hulls: [boxHull(KEYBOARD)], card: { at: above(KEYBOARD), side: "top" } },
-  { key: "mouse", art: mouse, hulls: [boxHull(MOUSE)], card: { at: above(MOUSE), side: "top" } },
+  {
+    key: "monitor",
+    art: monitor,
+    silhouette: outline(boxHull(SCREEN)),
+    card: { at: [project(98, 14, 0)[0], -80], side: "right" },
+  },
+  {
+    key: "camera",
+    art: camera,
+    silhouette: outline(boxHull(mount), barHull(CAMERA)),
+    card: { at: above(barHull(CAMERA)), side: "top" },
+  },
+  {
+    key: "computer",
+    art: computer,
+    silhouette: outline(boxHull(foot), boxHull(MINI)),
+    card: { at: above(boxHull(MINI)), side: "top" },
+  },
+  { key: "pad", art: pad, silhouette: outline(boxHull(PAD)), card: { at: above(boxHull(PAD)), side: "top" } },
+  { key: "earbuds", art: earbuds, silhouette: outline(domeHull(PODS)), card: { at: above(domeHull(PODS)), side: "top" } },
+  {
+    key: "keyboard",
+    art: keyboard,
+    silhouette: outline(boxHull(KEYBOARD)),
+    card: { at: above(boxHull(KEYBOARD)), side: "top" },
+  },
+  { key: "mouse", art: mouse, silhouette: outline(domeHull(MOUSE)), card: { at: above(domeHull(MOUSE)), side: "top" } },
 ];

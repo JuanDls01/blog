@@ -82,6 +82,11 @@ export function boxHull({ x, y, z, r = 0 }: BoxShape) {
   return convexHull(roundedRect(x, y, r).flatMap(([px, py]) => [project(px, py, z[0]), project(px, py, z[1])]));
 }
 
+/** Silhouette of a `Bar`. */
+export function barHull({ x, y, z, r = 0 }: BoxShape) {
+  return convexHull(roundedRect(y, z, r).flatMap(([py, pz]) => [project(x[0], py, pz), project(x[1], py, pz)]));
+}
+
 /** Rounded rectangle lying on a horizontal plane. */
 export function flat(x: Range, y: Range, z: number, r = 0) {
   return path(roundedRect(x, y, r).map(([px, py]) => project(px, py, z)));
@@ -120,29 +125,37 @@ export function Box({ x, y, z, r = 0, material, topFill }: BoxShape & { material
   );
 }
 
+type DomeShape = BoxShape & { inset: number };
+
+const DOME_SLICES = 18;
+
+function domeSlices({ x, y, z, r = 0, inset }: DomeShape) {
+  return Array.from({ length: DOME_SLICES + 1 }, (_, i) => {
+    const t = i / DOME_SLICES;
+    const shrink = inset * (1 - Math.sqrt(1 - (t * 0.98) ** 2));
+    const outline = roundedRect(
+      [x[0] + shrink, x[1] - shrink],
+      [y[0] + shrink, y[1] - shrink],
+      Math.max(0.1, r - shrink),
+    );
+    return { t, points: outline.map(([px, py]) => project(px, py, z[0] + (z[1] - z[0]) * t)) };
+  });
+}
+
 /** Domed solid: stacked slices that shrink towards the top. */
-export function Dome({ x, y, z, r = 0, inset, material }: BoxShape & { inset: number; material: Material }) {
-  const slices = 18;
+export function Dome({ material, ...shape }: DomeShape & { material: Material }) {
   return (
     <>
-      {Array.from({ length: slices + 1 }, (_, i) => {
-        const t = i / slices;
-        const shrink = inset * (1 - Math.sqrt(1 - (t * 0.98) ** 2));
-        return (
-          <path
-            key={i}
-            d={flat(
-              [x[0] + shrink, x[1] - shrink],
-              [y[0] + shrink, y[1] - shrink],
-              round(z[0] + (z[1] - z[0]) * t),
-              Math.max(0.1, r - shrink),
-            )}
-            fill={mix(material.side, material.top, t ** 1.4)}
-          />
-        );
-      })}
+      {domeSlices(shape).map(({ t, points }) => (
+        <path key={t} d={path(points)} fill={mix(material.side, material.top, t ** 1.4)} />
+      ))}
     </>
   );
+}
+
+/** Silhouette of a `Dome`. */
+export function domeHull(shape: DomeShape) {
+  return convexHull(domeSlices(shape).flatMap(({ points }) => points));
 }
 
 /** Horizontal bar with a rounded profile, running along x. */
