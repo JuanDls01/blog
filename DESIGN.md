@@ -136,7 +136,7 @@ The palette reads as ink density on paper: text and chrome are all steps of the 
 - **Title** (600, 1.4rem, tracking -0.015em): in-article prose h2 — the frontmatter `title` token. Prose owns a full internal sub-scale around it that the 5-role token schema has no separate slot for: prose h1 steps up to 1.75rem/1.2/-0.02em (the largest heading that can appear *inside* an article body, distinct from Display's post-title-only 2rem), h3 steps down to 1.15rem/1.35/-0.01em, h4 to 1rem/1.5/normal.
 - **Body** (400, 15px, line-height 1.65): default UI text — the frontmatter `body` token. Long-form prose runs its own body size, 1rem/16px/1.7, for reading comfort; this is the one place body size flexes, and it's a second literal value by design, not drift.
 - **Label** (500, 13px, tracking 0.05em, uppercase): section eyebrows ("Experience", "Now"), tabular metadata (dates, reading time) — the frontmatter `label` token.
-- **Micro-label** (500–600, 11px, tracking 0.05–0.08em, uppercase): one step below Label. Used for the draft/status/fallback-language chip and the `Kicker` component's `xs` size. Small enough that it's reserved for single-word or two-word tags, never a sentence.
+- **Micro-label** (500–600, 11px, tracking 0.05–0.08em, uppercase): one step below Label. Used for the draft/status chip and the `Kicker` component's `xs` size. Small enough that it's reserved for single-word or two-word tags, never a sentence.
 - **Dense content** (400, 0.875rem/14px): a supporting-content size used consistently inside articles — Shiki code blocks, prose tables, and the "On this page" TOC rail all run at this size, one step below Body, to read as reference material rather than prose.
 
 ### Named Rules
@@ -175,7 +175,7 @@ Buttons, rows, and interactive chrome are restrained and precise: minimal visual
 - **Ghost / Icon** (social links, theme toggle, nav pills): transparent at rest, faint-ink icon/text; hover adds `surface` wash and shifts text to full ink. All buttons scale to 0.96 on `:active` (150ms, `ease-out-strong`) — the system's one universal press-feedback rule.
 
 ### Chips
-- **Draft/status badge:** transparent background, 1px hairline border, faint-ink uppercase label text, 4px radius, `2px 6px` padding. Used sparingly — only to flag unpublished content.
+- **Draft/status badge:** transparent background, 1px hairline border, faint-ink uppercase label text, 4px radius, `2px 6px` padding. Used sparingly — only to flag unpublished content on the post page. In the blog index, draft status and the original language of an untranslated post are plain text in the metadata line, never chips beside the title.
 
 ### Cards / Containers
 This system avoids boxed cards. Grouped content (experience list, blog list, work history) is separated by hairline top-borders between siblings, not by individually-bordered containers. The one bordered container that does exist — the "showing fallback-language content" notice on a blog post — uses a 1px hairline border, 8px radius, no fill, `padding: 12px 16px`, signaling "note" rather than "card."
