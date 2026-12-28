@@ -9,6 +9,7 @@
     "home": "Home",
     "work": "Work",
     "blog": "Blog",
+    "setup": "Setup",
     "skipToContent": "Skip to content",
     "downloadCv": "CV",
     "downloadCvTooltip": "Download PDF"
@@ -242,6 +243,25 @@
     "previous": "Previous",
     "next": "Next",
     "morePosts": "More posts"
+  },
+  "setup": {
+    "title": "Setup",
+    "intro": "The things I work with every day.",
+    "hint": "Pick one to see what it is.",
+    "figure": "Isometric drawing of my desk",
+    "link": "View product",
+    "newTab": "(opens in a new tab)",
+    "parts": {
+      "desk": "Desk",
+      "arm": "Monitor arm",
+      "monitor": "Monitor",
+      "camera": "Camera",
+      "computer": "Computer",
+      "pad": "Desk pad",
+      "keyboard": "Keyboard",
+      "mouse": "Mouse",
+      "earbuds": "Earbuds"
+    }
   },
   "notFound": {
     "title": "Page not found",

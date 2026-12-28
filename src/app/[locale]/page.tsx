@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { Download, Github, Linkedin, Mail, Monitor } from "lucide-react";
 import { FaXTwitter } from "react-icons/fa6";
 import { Tooltip } from "@/components/ui/tooltip";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getPathname } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import { canonicalUrl, languageAlternates } from "@/lib/site";
 import { formatShortDate, getBlogPosts, type PostLocale } from "@/lib/posts";
 import { gallery } from "@/lib/gallery";
@@ -156,11 +156,25 @@ export default async function Page({
         </div>
       </section>
 
-      {folders.length > 0 && (
-        <section aria-label={t("writing.root")} className="reveal reveal-3 mt-12">
-          <Writing rootName={t("writing.root")} moreLabel={t("writing.more")} folders={folders} />
-        </section>
-      )}
+      <div className="reveal reveal-3 mt-12">
+        {folders.length > 0 && (
+          <section aria-label={t("writing.root")}>
+            <Writing rootName={t("writing.root")} moreLabel={t("writing.more")} folders={folders} />
+          </section>
+        )}
+        <Link
+          href="/setup"
+          className="group flex h-8 items-center gap-[7px] font-mono text-[13.5px] lowercase"
+        >
+          <Monitor
+            size={15}
+            strokeWidth={1.75}
+            aria-hidden
+            className="shrink-0 text-muted transition-colors duration-150 group-hover:text-fg"
+          />
+          <span className="text-fg/90 transition-colors duration-150 group-hover:text-fg">{tNav("setup")}</span>
+        </Link>
+      </div>
 
       {gallery.length > 0 && (
         <section className="reveal reveal-4 mt-14">

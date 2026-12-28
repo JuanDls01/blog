@@ -11,7 +11,7 @@ function localizedUrl(path: string, locale: string) {
 export default async function sitemap() {
   const today = new Date().toISOString().split("T")[0];
 
-  const localizedRoutes = ["", "/work", "/blog"].flatMap((path) =>
+  const localizedRoutes = ["", "/work", "/blog", "/setup"].flatMap((path) =>
     routing.locales.map((locale) => ({
       url: localizedUrl(path, locale),
       lastModified: today,

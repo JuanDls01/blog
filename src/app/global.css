@@ -242,6 +242,30 @@ input[type="email"] {
   to { translate: -50% 0; }
 }
 
+/* Setup figure: picking an item dims the rest of the desk. Each part has its
+   own shade because Safari ignores CSS filters on elements inside an SVG. */
+.setup-shade {
+  fill: var(--bg);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out-strong);
+}
+.setup-figure[data-focused] [data-part]:not([data-active]) .setup-shade {
+  opacity: 0.55;
+}
+/* The transparent stroke also widens the area that reacts to the pointer */
+.setup-edge {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+}
+.setup-figure g:focus-visible {
+  outline: none;
+}
+.setup-figure g:focus-visible .setup-edge {
+  stroke: var(--fg);
+  stroke-width: 1.2;
+}
+
 /* Spotlight rows: radial highlight following the cursor (set via --mx/--my) */
 @media (hover: hover) and (pointer: fine) {
   .spotlight:hover {
